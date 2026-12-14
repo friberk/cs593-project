@@ -11,7 +11,7 @@ MAGE-KG automates **Model-Based Agentic Software Engineering (MAGE)** on real co
 cs593-project/
 ├── mage-kg/                           # MAGE-KG implementation (engine, CLI, MCP server, derivation pipeline, skills, hooks)
 ├── evaluation/
-│   ├── rq1_sdd_comparison/            # RQ1: Quantitative (18 vs. 131 SpecMine repos) & qualitative (18-repo LLM-as-a-judge) data + scripts
+│   ├── rq1_sdd_comparison/            # RQ1: Quantitative (18 vs. 131 SpecMine repos), qualitative judge, & zipped models/repos
 │   └── rq2_swebench_repair/           # RQ2: Low-effort Codex SWE-bench Verified data (20 issues × 3 GPT-5.6 tiers) + scripts
 └── report/
     └── MAGE-KG_CS593_Final_Report.pdf # Final project report
