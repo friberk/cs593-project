@@ -1,0 +1,23 @@
+{
+  "name": "@mage/desktop",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "tauri": "tauri",
+    "test": "node --test \"e2e/**/*.test.ts\"",
+    "typecheck": "tsc -p e2e"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "2.12.4",
+    "@types/node": "^24.19.2",
+    "@wdio/cli": "9.32.0",
+    "@wdio/globals": "9.31.3",
+    "@wdio/local-runner": "9.32.0",
+    "@wdio/mocha-framework": "9.32.0",
+    "@wdio/spec-reporter": "9.32.0",
+    "@wdio/tauri-service": "1.5.1",
+    "typescript": "~6.0.3",
+    "webdriverio": "9.32.0"
+  }
+}

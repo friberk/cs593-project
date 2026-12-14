@@ -1,0 +1,26 @@
+[project]
+name = "mage-infra"
+version = "0.1.0"
+requires-python = ">=3.14,!=3.14.1"
+dependencies = [
+    "agent-client-protocol==1.1.0",
+    "aiosqlite>=0.22.1",
+    "alembic>=1.20.1",
+    "dbos==3.3.0",
+    "mage-core",
+    "mage-indexing",
+    "mage-modeling",
+    "mcp==2.3.0",
+    "opensysml==0.12.1",
+    "sqlalchemy[asyncio]>=2.1.6",
+    "watchfiles==1.3.0",
+]
+
+[tool.uv.sources]
+mage-core = { workspace = true }
+mage-indexing = { workspace = true }
+mage-modeling = { workspace = true }
+
+[build-system]
+requires = ["uv_build>=0.12.1,<0.13"]
+build-backend = "uv_build"

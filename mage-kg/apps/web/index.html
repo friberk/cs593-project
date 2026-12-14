@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MAGE</title>
+    <script>
+      // Runs before first paint so a dark OS never flashes white. Keep in step with ThemeProvider.
+      ;(() => {
+        const root = document.documentElement
+        let theme = 'system'
+        try {
+          const stored = localStorage.getItem('mage-theme')
+          if (stored === 'light' || stored === 'dark') theme = stored
+        } catch {}
+        const dark =
+          theme === 'dark' ||
+          (theme === 'system' &&
+            window.matchMedia('(prefers-color-scheme: dark)').matches)
+        if (dark) root.classList.add('dark')
+        root.style.colorScheme = dark ? 'dark' : 'light'
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

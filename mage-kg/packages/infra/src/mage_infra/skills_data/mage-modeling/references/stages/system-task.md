@@ -1,0 +1,20 @@
+## What you write
+
+- One file for the system, `/<System>.sysml`, named after the system (`/Bookshop.sysml`). It holds the package `<System>` with the system's `part def <System>` and its `doc` (what the system is for). MAGE writes the parts tree after your work: one part usage per main part, typed by its definition (`part payments : Payments::Payments;`), where your file has none.
+- One file per main part, `/<System>/<Part>.sysml` (`/Bookshop/Payments.sysml`), holding the package `<Part>` with the part's `part def <Part>`, its `doc` and its realization patterns. Leave the inside of each main part, its pieces and its ports, to that part's own agent.
+- A context package, `<System>Context`, also in the system's file. Each outside service the code talks to (a payment provider, a mail service, a database server) is a black-box `part def` with a `doc` that says what the system uses it for, and with no realization, since its code is not in the repository. MAGE writes `part def <System>Context`, holding the system and those services as parts, after your work, where your file lacks it. Each library the code uses is an empty package there (`package Requests { }`), which the parts' agents will point their `dependency` relations at. What connects the system to its outside comes in the next pass, once the parts have ports.
+- The `@Mage::Unassigned` entries for code that belongs in no main part, in the system's file.
+
+## How to choose the main parts
+
+Parts follow the design, not merely the folders. Find the responsibilities the code is organised around, and make each one a main part. A folder is evidence, not the answer: a main part may take several folders, a folder may be split between parts, and two parts may share a file when both really live in it. Prefer a handful of main parts that a newcomer to the code would recognise over a long list that mirrors the folder tree.
+
+Start from what your message holds under "How the code graph relates the repository's folders:": how the code graph relates the folders the code files lie in, its pairs of folders "the most related first", with examples.
+
+Two folders with many relations between them either belong to one part or are two parts that work together, and the examples show which: tests calling the code they test (`tests/test_orders.py test_place_order() calls services/orders/service.py place_order()`), a class inheriting from a shared one (`services/payments/gateway/client.py CardProviderClient inherits services/shared/provider.py Provider`), or one folder's code calling another's as the system runs, as Payments calls Billing as an order is paid. Read a code file for what the graph cannot tell, which is what a folder's code is for.
+
+Once the main parts are written, call `evidence`: under "How the code graph relates your pieces:" it shows how the graph relates the main parts in your working folder (to it, they are the system's pieces), the pairs the system will later tie or state as not connected, when its main parts are connected. The pairs that need a reason are listed under "The pairs that need a reason why they are separate pieces:". For each, either the two really are separate main parts, and the system's definition says why, true of the code: `@Mage::Separate { one = "<piece>"; other = "<piece>"; reason = "<why>"; }`, written in the system's `part def` in the system's file, or the cut changes. Name the two parts by name, or by definition where two share a name. The reason names what each of the two is responsible for, and what one uses of the other. MAGE refuses a pair with no statement (`separation-unstated`), and the review opens both files of each of that pair's first two examples to check the reason. The numbers are no score: one part would hold every relation, and a cut is no better for keeping more of them inside its parts.
+
+## Your notes and your result
+
+Your notes file is `AGENTS.md`, which every later agent reads, and which you write, whole, with `notes`: put there what all of them need, such as what the system is, how its code is laid out, and the conventions you set.

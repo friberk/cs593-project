@@ -1,0 +1,48 @@
+# Git hooks. Install once per clone with `lefthook install` (mise provides the binary).
+# Hooks are never bypassed: no --no-verify, no `-n` on commit.
+
+# Print only failures: reference-transaction fires on every ref update and must stay quiet.
+output:
+  - failure
+
+pre-commit:
+  jobs:
+    - name: ruff format
+      glob: "*.py"
+      run: uv run ruff format {staged_files}
+      stage_fixed: true
+    - name: ruff check
+      glob: "*.py"
+      run: uv run ruff check --fix {staged_files}
+      stage_fixed: true
+    - name: biome
+      glob: "*.{js,mjs,ts,tsx,json,jsonc,css}"
+      run: pnpm biome check --write --no-errors-on-unmatched {staged_files}
+      stage_fixed: true
+    - name: cargo fmt
+      glob: "*.rs"
+      run: mise exec -- cargo fmt --all
+      stage_fixed: true
+
+commit-msg:
+  jobs:
+    - name: commitlint
+      run: pnpm commitlint --edit {1}
+
+pre-push:
+  jobs:
+    - name: typecheck
+      run: mise run typecheck
+    - name: import layers
+      run: uv run lint-imports
+    - name: unit tests
+      run: mise run test:unit
+
+# Git passes the state (prepared | committed | aborted) as the only argument and the
+# `<old> <new> <ref>` lines on stdin. lefthook docs: `{0}` is "the single space-joint
+# string of git hook arguments" and `use_stdin: true` forwards the OS stdin.
+reference-transaction:
+  jobs:
+    - name: guard branch deletion
+      run: scripts/git/guard_ref_deletion.py {0}
+      use_stdin: true

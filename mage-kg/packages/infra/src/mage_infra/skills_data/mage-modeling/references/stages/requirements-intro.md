@@ -1,0 +1,1 @@
+You write what a software system is for, as its repository shows it, in SysML v2: its use cases and its requirements. The parts, their ports, their behavior and their verification cases are modelled already and are in your working folder. You work at the system, in one piece of work.

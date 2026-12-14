@@ -1,0 +1,4 @@
+model,baseline,mage,wins,losses,net,available,gain_pp,paired_p
+luna,5,11,8,2,6,15,30.0,0.10938
+terra,10,13,3,0,3,10,15.0,0.25
+sol,11,13,3,1,2,9,10.0,0.625

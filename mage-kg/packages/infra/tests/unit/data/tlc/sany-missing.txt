@@ -1,0 +1,18 @@
+
+****** SANY2 Version 2.2 created 08 July 2020
+
+Parsing file /work/Missing-1/Missing.tla
+
+Fatal errors while parsing TLA+ spec in file Missing.tla
+
+In module Missing
+
+Cannot find source file for module Nope imported in module Missing.
+*** Errors: 1
+
+In module Missing
+
+Cannot find source file for module Nope imported in module Missing.
+
+
+

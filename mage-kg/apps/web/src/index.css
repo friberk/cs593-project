@@ -1,0 +1,234 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
+/* In the components layer, so Tailwind utilities on React Flow's elements beat its rules. */
+@import "@xyflow/react/dist/style.css" layer(components);
+
+@custom-variant dark (&:is(.dark *));
+@custom-variant desktop (html[data-desktop] &);
+
+@theme inline {
+  --font-heading: var(--font-sans);
+  --font-sans: "Geist Variable", sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, monospace;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --color-graph-canvas: var(--graph-canvas);
+  --color-graph-canvas-dot: var(--graph-canvas-dot);
+  --color-graph-node: var(--graph-node);
+  --color-graph-node-border: var(--graph-node-border);
+  --color-graph-node-hover: var(--graph-node-hover);
+  --color-graph-folder: var(--graph-folder);
+  --color-graph-external: var(--graph-external);
+  --color-graph-external-hover: var(--graph-external-hover);
+  --color-graph-stdlib-foreground: var(--graph-stdlib-foreground);
+  --color-graph-test-foreground: var(--graph-test-foreground);
+  --color-graph-group: var(--graph-group);
+  --color-graph-group-border: var(--graph-group-border);
+  --color-graph-group-label: var(--graph-group-label);
+  --color-graph-edge: var(--graph-edge);
+  --color-graph-edge-active: var(--graph-edge-active);
+  --color-graph-cycle: var(--graph-cycle);
+  --color-graph-selected: var(--graph-selected);
+  --color-graph-focus: var(--graph-focus);
+  --color-graph-component: var(--graph-component);
+  --color-graph-component-border: var(--graph-component-border);
+  --color-graph-component-label: var(--graph-component-label);
+  --color-graph-relation: var(--graph-relation);
+  /* The ease of the code map's own pans (d3's cubic in-out), which a node that moves with them uses. */
+  --ease-view: cubic-bezier(0.645, 0.045, 0.355, 1);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.54 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --success: oklch(0.627 0.17 149);
+  --warning: oklch(0.705 0.17 62);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.556 0 0);
+  --graph-canvas: var(--background);
+  --graph-canvas-dot: oklch(0.87 0 0);
+  --graph-node: var(--card);
+  --graph-node-border: var(--border);
+  --graph-node-hover: var(--accent);
+  --graph-folder: transparent;
+  --graph-external: var(--secondary);
+  --graph-external-hover: oklch(0.94 0 0);
+  --graph-stdlib-foreground: var(--muted-foreground);
+  --graph-test-foreground: var(--muted-foreground);
+  --graph-group: oklch(0 0 0 / 3%);
+  --graph-group-border: var(--border);
+  --graph-group-label: var(--secondary);
+  --graph-edge: oklch(0.6 0 0);
+  --graph-edge-active: var(--foreground);
+  --graph-cycle: var(--foreground);
+  --graph-selected: var(--foreground);
+  --graph-focus: var(--ring);
+  /* The structural model's (Phase 5A): a component's outline fill (it stacks, like a group's), its
+     boundary, the opaque tab or row its name sits on, and the heavier arrow of a relation. */
+  --graph-component: oklch(0 0 0 / 4%);
+  --graph-component-border: oklch(0.6 0 0);
+  --graph-component-label: oklch(0.965 0 0);
+  --graph-relation: oklch(0.4 0 0);
+  /* A percentage, because the colours that dim are mixed with it (`color-mix(… var(--graph-dimmed),
+     transparent)`); it is also an opacity. */
+  --graph-dimmed: 30%;
+  /* React Flow reads its colours from --xy-* variables; these win over its colour-mode defaults. */
+  --xy-edge-stroke: var(--graph-edge);
+  --xy-edge-stroke-width: 1;
+  --xy-edge-stroke-selected: var(--graph-edge-active);
+  --xy-background-color: var(--graph-canvas);
+  --xy-background-pattern-color: var(--graph-canvas-dot);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --success: oklch(0.723 0.19 150);
+  --warning: oklch(0.795 0.16 75);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.922 0 0);
+  --sidebar-primary-foreground: oklch(0.205 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+  --graph-canvas: var(--background);
+  --graph-canvas-dot: oklch(0.32 0 0);
+  --graph-node: var(--card);
+  --graph-node-border: var(--border);
+  --graph-node-hover: var(--accent);
+  --graph-folder: transparent;
+  --graph-external: var(--secondary);
+  --graph-external-hover: oklch(0.31 0 0);
+  --graph-stdlib-foreground: var(--muted-foreground);
+  --graph-test-foreground: var(--muted-foreground);
+  --graph-group: oklch(1 0 0 / 3%);
+  --graph-group-border: var(--border);
+  --graph-group-label: var(--secondary);
+  --graph-edge: oklch(0.55 0 0);
+  --graph-edge-active: var(--foreground);
+  --graph-cycle: var(--foreground);
+  --graph-selected: var(--foreground);
+  --graph-focus: var(--ring);
+  --graph-component: oklch(1 0 0 / 5%);
+  --graph-component-border: oklch(0.55 0 0);
+  --graph-component-label: oklch(0.3 0 0);
+  --graph-relation: oklch(0.75 0 0);
+  --graph-dimmed: 30%;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+  /* tw-animate-css and the vendored Base UI components animate without checking this preference. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      /* biome-ignore-start lint/complexity/noImportantStyles: must beat the animation utilities */
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+      /* biome-ignore-end lint/complexity/noImportantStyles: must beat the animation utilities */
+    }
+  }
+}

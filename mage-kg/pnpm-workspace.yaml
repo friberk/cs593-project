@@ -1,0 +1,17 @@
+packages:
+  - apps/web
+  - apps/desktop
+
+# @wdio/tauri-plugin pins @tauri-apps/api 2.12.1 exactly; keep one copy, the app's own. Remove when
+# @wdio/tauri-plugin accepts ^2.12.4 (it pins 2.12.1 exactly).
+overrides:
+  '@tauri-apps/api': 2.12.4
+
+# pnpm 11 refuses to install packages whose install scripts it has not been told about.
+allowBuilds:
+  # tsx (the TypeScript loader behind the WebdriverIO config) needs its esbuild binary.
+  esbuild: true
+  # The WebdriverIO service downloads no browser drivers here: Tauri's embedded WebDriver plugin
+  # drives the app itself.
+  edgedriver: false
+  geckodriver: false

@@ -1,0 +1,2 @@
+protocol,baseline,positive,gain_order,primary,baseline_loo,positive_loo,gain_order_loo,primary_loo
+low,True,True,True,True,16,20,18,16

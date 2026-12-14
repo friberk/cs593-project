@@ -1,0 +1,2371 @@
+{
+  "components": {
+    "schemas": {
+      "AddRepositoryIn": {
+        "properties": { "path": { "title": "Path", "type": "string" } },
+        "required": ["path"],
+        "title": "AddRepositoryIn",
+        "type": "object"
+      },
+      "AddRepositoryOut": {
+        "properties": {
+          "repository": { "$ref": "#/components/schemas/RepositoryOut" },
+          "run": { "$ref": "#/components/schemas/RunOut" }
+        },
+        "required": ["repository", "run"],
+        "title": "AddRepositoryOut",
+        "type": "object"
+      },
+      "CodeMapOut": {
+        "description": "One tree's code map, exactly as the indexer stored it (the route serves those bytes).",
+        "properties": {
+          "cone_hashes": {
+            "additionalProperties": { "type": "string" },
+            "title": "Cone Hashes",
+            "type": "object"
+          },
+          "counts": { "$ref": "#/components/schemas/IndexCountsOut" },
+          "edges": {
+            "items": { "$ref": "#/components/schemas/MapEdgeOut" },
+            "title": "Edges",
+            "type": "array"
+          },
+          "fidelity": {
+            "items": { "$ref": "#/components/schemas/FidelityOut" },
+            "title": "Fidelity",
+            "type": "array"
+          },
+          "format": { "title": "Format", "type": "integer" },
+          "levels": {
+            "additionalProperties": { "type": "integer" },
+            "title": "Levels",
+            "type": "object"
+          },
+          "nodes": {
+            "items": { "$ref": "#/components/schemas/MapNodeOut" },
+            "title": "Nodes",
+            "type": "array"
+          },
+          "sccs": {
+            "items": { "items": { "type": "string" }, "type": "array" },
+            "title": "Sccs",
+            "type": "array"
+          },
+          "tree_id": { "title": "Tree Id", "type": "string" }
+        },
+        "required": [
+          "format",
+          "tree_id",
+          "fidelity",
+          "counts",
+          "nodes",
+          "edges",
+          "sccs",
+          "levels",
+          "cone_hashes"
+        ],
+        "title": "CodeMapOut",
+        "type": "object"
+      },
+      "CodeMapViewDocument": {
+        "additionalProperties": true,
+        "description": "A repository's saved code map view. The engine checks the integer `version`, that the\ndocument can be stored as compact UTF-8 JSON, and its size; every other key is the web\nclient's own (ADR 0025).\n\nIt is stored with `version` first, then the client's keys in the order sent. Parsing\nnormalises it: NaN, Infinity and 1e400 become `null`, and of a repeated key the last value\nwins.",
+        "properties": {
+          "version": { "minimum": 1.0, "title": "Version", "type": "integer" }
+        },
+        "required": ["version"],
+        "title": "CodeMapViewDocument",
+        "type": "object"
+      },
+      "CodeNodeOut": {
+        "description": "A node with what the inspector shows of it.",
+        "properties": {
+          "children": {
+            "items": { "$ref": "#/components/schemas/CodeNodeSummaryOut" },
+            "title": "Children",
+            "type": "array"
+          },
+          "content_hash": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "title": "Content Hash"
+          },
+          "definitions": {
+            "items": { "$ref": "#/components/schemas/CodeNodeSummaryOut" },
+            "title": "Definitions",
+            "type": "array"
+          },
+          "file": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "title": "File"
+          },
+          "id": { "title": "Id", "type": "string" },
+          "imports_in": {
+            "items": { "$ref": "#/components/schemas/NodeImportOut" },
+            "title": "Imports In",
+            "type": "array"
+          },
+          "imports_out": {
+            "items": { "$ref": "#/components/schemas/NodeImportOut" },
+            "title": "Imports Out",
+            "type": "array"
+          },
+          "kind": {
+            "enum": [
+              "directory",
+              "package",
+              "module",
+              "class",
+              "function",
+              "external"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "language": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "title": "Language"
+          },
+          "language_kind": { "title": "Language Kind", "type": "string" },
+          "name": { "title": "Name", "type": "string" },
+          "parent": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "title": "Parent"
+          },
+          "path": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "title": "Path"
+          },
+          "roles": {
+            "items": { "const": "test", "type": "string" },
+            "title": "Roles",
+            "type": "array"
+          },
+          "span": {
+            "anyOf": [
+              { "$ref": "#/components/schemas/SpanOut" },
+              { "type": "null" }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "name",
+          "parent",
+          "language",
+          "language_kind",
+          "path",
+          "file",
+          "span",
+          "roles",
+          "content_hash",
+          "children",
+          "definitions",
+          "imports_out",
+          "imports_in"
+        ],
+        "title": "CodeNodeOut",
+        "type": "object"
+      },
+      "CodeNodeSummaryOut": {
+        "properties": {
+          "id": { "title": "Id", "type": "string" },
+          "kind": {
+            "enum": [
+              "directory",
+              "package",
+              "module",
+              "class",
+              "function",
+              "external"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "language_kind": { "title": "Language Kind", "type": "string" },
+          "name": { "title": "Name", "type": "string" },
+          "parent": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "title": "Parent"
+          },
+          "path": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "title": "Path"
+          },
+          "roles": {
+            "items": { "const": "test", "type": "string" },
+            "title": "Roles",
+            "type": "array"
+          },
+          "span": {
+            "anyOf": [
+              { "$ref": "#/components/schemas/SpanOut" },
+              { "type": "null" }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "name",
+          "parent",
+          "language_kind",
+          "path",
+          "span",
+          "roles"
+        ],
+        "title": "CodeNodeSummaryOut",
+        "type": "object"
+      },
+      "ComponentHealthOut": {
+        "properties": {
+          "detail": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "title": "Detail"
+          },
+          "name": { "title": "Name", "type": "string" },
+          "ok": { "title": "Ok", "type": "boolean" }
+        },
+        "required": ["name", "ok"],
+        "title": "ComponentHealthOut",
+        "type": "object"
+      },
+      "ComponentOut": {
+        "description": "A component of the model, with the code the shown tree places in it.",
+        "properties": {
+          "basis": {
+            "anyOf": [
+              { "enum": ["observed", "inferred"], "type": "string" },
+              { "type": "null" }
+            ],
+            "title": "Basis"
+          },
+          "correspondence": {
+            "anyOf": [
+              {
+                "enum": ["asserted", "checked", "derived", "generated"],
+                "type": "string"
+              },
+              { "type": "null" }
+            ],
+            "title": "Correspondence"
+          },
+          "description": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "title": "Description"
+          },
+          "files": { "title": "Files", "type": "integer" },
+          "folders": {
+            "items": { "type": "string" },
+            "title": "Folders",
+            "type": "array"
+          },
+          "id": { "title": "Id", "type": "string" },
+          "intent_source": {
+            "anyOf": [
+              {
+                "enum": [
+                  "engineer",
+                  "declared",
+                  "tests",
+                  "history",
+                  "code-only"
+                ],
+                "type": "string"
+              },
+              { "type": "null" }
+            ],
+            "title": "Intent Source"
+          },
+          "label": { "title": "Label", "type": "string" },
+          "modules": {
+            "items": { "type": "string" },
+            "title": "Modules",
+            "type": "array"
+          },
+          "parent": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "title": "Parent"
+          },
+          "realized": { "title": "Realized", "type": "boolean" },
+          "realized_by": {
+            "items": { "$ref": "#/components/schemas/RealizationOut" },
+            "title": "Realized By",
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "parent",
+          "description",
+          "realized_by",
+          "modules",
+          "folders",
+          "files",
+          "realized",
+          "correspondence",
+          "intent_source",
+          "basis"
+        ],
+        "title": "ComponentOut",
+        "type": "object"
+      },
+      "DeriveRunOut": {
+        "description": "The derive run that published the revision.",
+        "properties": {
+          "clerk_version": { "title": "Clerk Version", "type": "integer" },
+          "concern": { "title": "Concern", "type": "string" },
+          "level": { "title": "Level", "type": "integer" },
+          "llm": { "title": "Llm", "type": "boolean" },
+          "outcome": {
+            "enum": ["published", "unchanged"],
+            "title": "Outcome",
+            "type": "string"
+          },
+          "ruleset_version": { "title": "Ruleset Version", "type": "integer" },
+          "run_id": { "title": "Run Id", "type": "string" },
+          "tree_id": { "title": "Tree Id", "type": "string" }
+        },
+        "required": [
+          "run_id",
+          "tree_id",
+          "concern",
+          "level",
+          "ruleset_version",
+          "clerk_version",
+          "outcome",
+          "llm"
+        ],
+        "title": "DeriveRunOut",
+        "type": "object"
+      },
+      "DirectoryEntryOut": {
+        "properties": {
+          "is_git_repository": {
+            "title": "Is Git Repository",
+            "type": "boolean"
+          },
+          "name": { "title": "Name", "type": "string" },
+          "path": { "title": "Path", "type": "string" }
+        },
+        "required": ["name", "path", "is_git_repository"],
+        "title": "DirectoryEntryOut",
+        "type": "object"
+      },
+      "DirectoryListingOut": {
+        "properties": {
+          "entries": {
+            "items": { "$ref": "#/components/schemas/DirectoryEntryOut" },
+            "title": "Entries",
+            "type": "array"
+          },
+          "is_git_repository": {
+            "title": "Is Git Repository",
+            "type": "boolean"
+          },
+          "parent": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "title": "Parent"
+          },
+          "path": { "title": "Path", "type": "string" },
+          "places": {
+            "items": { "$ref": "#/components/schemas/PlaceOut" },
+            "title": "Places",
+            "type": "array"
+          }
+        },
+        "required": [
+          "path",
+          "parent",
+          "is_git_repository",
+          "places",
+          "entries"
+        ],
+        "title": "DirectoryListingOut",
+        "type": "object"
+      },
+      "ExcerptOut": {
+        "description": "A node's source, as the tree holds it.",
+        "properties": {
+          "changed": { "title": "Changed", "type": "boolean" },
+          "end_line": { "title": "End Line", "type": "integer" },
+          "id": { "title": "Id", "type": "string" },
+          "path": { "title": "Path", "type": "string" },
+          "start_line": { "title": "Start Line", "type": "integer" },
+          "text": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "title": "Text"
+          },
+          "truncated": { "title": "Truncated", "type": "boolean" },
+          "truncated_reason": {
+            "anyOf": [
+              { "enum": ["lines", "bytes"], "type": "string" },
+              { "type": "null" }
+            ],
+            "title": "Truncated Reason"
+          }
+        },
+        "required": [
+          "id",
+          "path",
+          "start_line",
+          "end_line",
+          "text",
+          "truncated",
+          "truncated_reason",
+          "changed"
+        ],
+        "title": "ExcerptOut",
+        "type": "object"
+      },
+      "FidelityOut": {
+        "description": "How well one language of a tree is indexed.",
+        "properties": {
+          "conflicts": {
+            "items": { "$ref": "#/components/schemas/NameConflictOut" },
+            "title": "Conflicts",
+            "type": "array"
+          },
+          "language": { "title": "Language", "type": "string" },
+          "level": {
+            "enum": ["structure", "imports-resolved", "precise"],
+            "title": "Level",
+            "type": "string"
+          },
+          "partial_files": { "title": "Partial Files", "type": "integer" },
+          "unresolved_imports": {
+            "title": "Unresolved Imports",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "language",
+          "level",
+          "partial_files",
+          "unresolved_imports",
+          "conflicts"
+        ],
+        "title": "FidelityOut",
+        "type": "object"
+      },
+      "FindingOut": {
+        "description": "A question or problem found when the revision was derived.",
+        "properties": {
+          "id": { "title": "Id", "type": "string" },
+          "kind": { "title": "Kind", "type": "string" },
+          "message": { "title": "Message", "type": "string" },
+          "subjects": {
+            "items": { "type": "string" },
+            "title": "Subjects",
+            "type": "array"
+          }
+        },
+        "required": ["id", "kind", "subjects", "message"],
+        "title": "FindingOut",
+        "type": "object"
+      },
+      "HealthOut": {
+        "properties": {
+          "components": {
+            "items": { "$ref": "#/components/schemas/ComponentHealthOut" },
+            "title": "Components",
+            "type": "array"
+          },
+          "status": {
+            "enum": ["ok", "degraded"],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": ["status", "components"],
+        "title": "HealthOut",
+        "type": "object"
+      },
+      "IndexChangedPayload": {
+        "properties": {
+          "attempt_id": { "title": "Attempt Id", "type": "string" },
+          "error": {
+            "anyOf": [
+              { "$ref": "#/components/schemas/IndexErrorOut" },
+              { "type": "null" }
+            ]
+          },
+          "repository_id": { "title": "Repository Id", "type": "string" },
+          "state": {
+            "enum": ["ready", "failed"],
+            "title": "State",
+            "type": "string"
+          },
+          "tree_id": { "title": "Tree Id", "type": "string" }
+        },
+        "required": [
+          "repository_id",
+          "tree_id",
+          "attempt_id",
+          "state",
+          "error"
+        ],
+        "title": "IndexChangedPayload",
+        "type": "object"
+      },
+      "IndexCountsOut": {
+        "properties": {
+          "classes": { "title": "Classes", "type": "integer" },
+          "directories": { "title": "Directories", "type": "integer" },
+          "functions": { "title": "Functions", "type": "integer" },
+          "modules": { "title": "Modules", "type": "integer" },
+          "packages": { "title": "Packages", "type": "integer" },
+          "test_modules": { "title": "Test Modules", "type": "integer" }
+        },
+        "required": [
+          "directories",
+          "packages",
+          "modules",
+          "classes",
+          "functions",
+          "test_modules"
+        ],
+        "title": "IndexCountsOut",
+        "type": "object"
+      },
+      "IndexErrorOut": {
+        "description": "Why an index attempt failed. `detail` is one plain sentence.",
+        "properties": {
+          "detail": { "title": "Detail", "type": "string" },
+          "type": {
+            "enum": ["worker-failed", "timed-out", "internal-error"],
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": ["type", "detail"],
+        "title": "IndexErrorOut",
+        "type": "object"
+      },
+      "IndexFailureOut": {
+        "description": "The latest failed attempt, kept until a newer index is ready.",
+        "properties": {
+          "attempt_id": { "title": "Attempt Id", "type": "string" },
+          "error": { "$ref": "#/components/schemas/IndexErrorOut" },
+          "tree_id": { "title": "Tree Id", "type": "string" }
+        },
+        "required": ["tree_id", "attempt_id", "error"],
+        "title": "IndexFailureOut",
+        "type": "object"
+      },
+      "IndexOut": {
+        "description": "A repository's index: the ready one, if any, and its latest failure. The ready index may be\nof an older tree than the repository's: the newer one is then being indexed.",
+        "properties": {
+          "last_failure": {
+            "anyOf": [
+              { "$ref": "#/components/schemas/IndexFailureOut" },
+              { "type": "null" }
+            ]
+          },
+          "ready": {
+            "anyOf": [
+              { "$ref": "#/components/schemas/ReadyIndexOut" },
+              { "type": "null" }
+            ]
+          }
+        },
+        "required": ["ready", "last_failure"],
+        "title": "IndexOut",
+        "type": "object"
+      },
+      "MapEdgeOut": {
+        "description": "Every import from `source` to `target`, lifted to the map's nodes.",
+        "properties": {
+          "count": { "title": "Count", "type": "integer" },
+          "source": { "title": "Source", "type": "string" },
+          "target": { "title": "Target", "type": "string" },
+          "type_only": { "title": "Type Only", "type": "boolean" }
+        },
+        "required": ["source", "target", "count", "type_only"],
+        "title": "MapEdgeOut",
+        "type": "object"
+      },
+      "MapNodeOut": {
+        "description": "A structure node as the map draws it: never a class or a function.",
+        "properties": {
+          "counts": { "$ref": "#/components/schemas/NodeCountsOut" },
+          "id": { "title": "Id", "type": "string" },
+          "kind": {
+            "enum": ["directory", "package", "module", "external"],
+            "title": "Kind",
+            "type": "string"
+          },
+          "language": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "title": "Language"
+          },
+          "language_kind": { "title": "Language Kind", "type": "string" },
+          "name": { "title": "Name", "type": "string" },
+          "parent": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "title": "Parent"
+          },
+          "path": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "title": "Path"
+          },
+          "roles": {
+            "items": { "const": "test", "type": "string" },
+            "title": "Roles",
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "name",
+          "parent",
+          "language",
+          "language_kind",
+          "path",
+          "roles",
+          "counts"
+        ],
+        "title": "MapNodeOut",
+        "type": "object"
+      },
+      "ModelOut": {
+        "description": "A repository's structural model, shown against one tree of its code. The components and\nrelations are the revision's; what depends on the code (members, `realized`, `unmapped`, the\nrelations' sites) is computed from the shown tree.",
+        "properties": {
+          "base": { "title": "Base", "type": "string" },
+          "checks": {
+            "items": { "additionalProperties": true, "type": "object" },
+            "title": "Checks",
+            "type": "array"
+          },
+          "components": {
+            "items": { "$ref": "#/components/schemas/ComponentOut" },
+            "title": "Components",
+            "type": "array"
+          },
+          "concern": { "title": "Concern", "type": "string" },
+          "derived_at": {
+            "format": "date-time",
+            "title": "Derived At",
+            "type": "string"
+          },
+          "derived_tree_id": { "title": "Derived Tree Id", "type": "string" },
+          "findings": {
+            "items": { "$ref": "#/components/schemas/FindingOut" },
+            "title": "Findings",
+            "type": "array"
+          },
+          "level": { "title": "Level", "type": "integer" },
+          "relations": {
+            "items": { "$ref": "#/components/schemas/RelationOut" },
+            "title": "Relations",
+            "type": "array"
+          },
+          "revision_id": { "title": "Revision Id", "type": "string" },
+          "run": {
+            "anyOf": [
+              { "$ref": "#/components/schemas/DeriveRunOut" },
+              { "type": "null" }
+            ]
+          },
+          "shown_tree_id": { "title": "Shown Tree Id", "type": "string" },
+          "stale": { "title": "Stale", "type": "boolean" },
+          "unmapped": {
+            "items": { "type": "string" },
+            "title": "Unmapped",
+            "type": "array"
+          }
+        },
+        "required": [
+          "revision_id",
+          "base",
+          "concern",
+          "level",
+          "derived_at",
+          "derived_tree_id",
+          "shown_tree_id",
+          "stale",
+          "components",
+          "relations",
+          "unmapped",
+          "findings",
+          "checks",
+          "run"
+        ],
+        "title": "ModelOut",
+        "type": "object"
+      },
+      "NameConflictOut": {
+        "description": "A top-level name found under several source roots.",
+        "properties": {
+          "name": { "title": "Name", "type": "string" },
+          "roots": {
+            "items": { "type": "string" },
+            "title": "Roots",
+            "type": "array"
+          }
+        },
+        "required": ["name", "roots"],
+        "title": "NameConflictOut",
+        "type": "object"
+      },
+      "NodeCountsOut": {
+        "description": "A structure node's descendants (itself not counted), by kind.",
+        "properties": {
+          "classes": { "title": "Classes", "type": "integer" },
+          "functions": { "title": "Functions", "type": "integer" },
+          "modules": { "title": "Modules", "type": "integer" }
+        },
+        "required": ["modules", "classes", "functions"],
+        "title": "NodeCountsOut",
+        "type": "object"
+      },
+      "NodeImportOut": {
+        "description": "An import seen from one end: `node` is the other end.",
+        "properties": {
+          "lines": {
+            "items": { "type": "integer" },
+            "title": "Lines",
+            "type": "array"
+          },
+          "node": { "$ref": "#/components/schemas/CodeNodeSummaryOut" },
+          "type_only": { "title": "Type Only", "type": "boolean" }
+        },
+        "required": ["node", "lines", "type_only"],
+        "title": "NodeImportOut",
+        "type": "object"
+      },
+      "ObservationOut": {
+        "description": "What a scan saw: the tree (the last good one after a failure), what it left out, and the\nerror when it failed.",
+        "properties": {
+          "error": {
+            "anyOf": [
+              { "$ref": "#/components/schemas/ScanErrorOut" },
+              { "type": "null" }
+            ]
+          },
+          "id": { "title": "Id", "type": "string" },
+          "observed_at": {
+            "format": "date-time",
+            "title": "Observed At",
+            "type": "string"
+          },
+          "skipped": {
+            "items": { "$ref": "#/components/schemas/SkipOut" },
+            "title": "Skipped",
+            "type": "array"
+          },
+          "tree_id": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "title": "Tree Id"
+          }
+        },
+        "required": ["id", "tree_id", "observed_at", "skipped", "error"],
+        "title": "ObservationOut",
+        "type": "object"
+      },
+      "PlaceOut": {
+        "properties": {
+          "name": { "title": "Name", "type": "string" },
+          "path": { "title": "Path", "type": "string" }
+        },
+        "required": ["name", "path"],
+        "title": "PlaceOut",
+        "type": "object"
+      },
+      "Problem": {
+        "description": "An error answer (RFC 9457), as `application/problem+json`. `type` is\n`urn:magetk:problem:<slug>`. The extensions are present only where the problem has them.",
+        "properties": {
+          "detail": { "title": "Detail", "type": "string" },
+          "errors": {
+            "items": {
+              "additionalProperties": { "type": "string" },
+              "type": "object"
+            },
+            "title": "Errors",
+            "type": "array"
+          },
+          "instance": { "title": "Instance", "type": "string" },
+          "repository_id": { "title": "Repository Id", "type": "string" },
+          "run_id": { "title": "Run Id", "type": "string" },
+          "status": { "title": "Status", "type": "integer" },
+          "title": { "title": "Title", "type": "string" },
+          "type": { "title": "Type", "type": "string" }
+        },
+        "required": ["type", "title", "status", "detail"],
+        "title": "Problem",
+        "type": "object"
+      },
+      "ReadyIndexOut": {
+        "description": "A repository's ready index: its tree is the one its code map is served for.",
+        "properties": {
+          "counts": { "$ref": "#/components/schemas/IndexCountsOut" },
+          "fidelity": {
+            "items": { "$ref": "#/components/schemas/FidelityOut" },
+            "title": "Fidelity",
+            "type": "array"
+          },
+          "indexed_at": {
+            "format": "date-time",
+            "title": "Indexed At",
+            "type": "string"
+          },
+          "tree_id": { "title": "Tree Id", "type": "string" }
+        },
+        "required": ["tree_id", "indexed_at", "fidelity", "counts"],
+        "title": "ReadyIndexOut",
+        "type": "object"
+      },
+      "RealizationOut": {
+        "description": "One rule that ties a component to code (ADR 0031).",
+        "properties": {
+          "kind": {
+            "enum": ["folder", "file"],
+            "title": "Kind",
+            "type": "string"
+          },
+          "path": { "title": "Path", "type": "string" }
+        },
+        "required": ["kind", "path"],
+        "title": "RealizationOut",
+        "type": "object"
+      },
+      "RelationOut": {
+        "description": "`source` depends on `target`. `sites` are the shown tree's imports that lift to it; a\nrelation with none left keeps `import_count` 0 and no sites.",
+        "properties": {
+          "id": { "title": "Id", "type": "string" },
+          "import_count": { "title": "Import Count", "type": "integer" },
+          "sites": {
+            "items": { "$ref": "#/components/schemas/SiteOut" },
+            "title": "Sites",
+            "type": "array"
+          },
+          "source": { "title": "Source", "type": "string" },
+          "status": { "title": "Status", "type": "null" },
+          "target": { "title": "Target", "type": "string" },
+          "type": { "const": "depends-on", "title": "Type", "type": "string" }
+        },
+        "required": [
+          "id",
+          "source",
+          "target",
+          "type",
+          "import_count",
+          "sites",
+          "status"
+        ],
+        "title": "RelationOut",
+        "type": "object"
+      },
+      "RepositoryAddedEvent": {
+        "properties": {
+          "at": { "format": "date-time", "title": "At", "type": "string" },
+          "id": { "title": "Id", "type": "integer" },
+          "payload": { "$ref": "#/components/schemas/RepositoryEventPayload" },
+          "repository_id": { "title": "Repository Id", "type": "string" },
+          "run_id": { "title": "Run Id", "type": "null" },
+          "type": {
+            "const": "repository.added",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": ["id", "run_id", "repository_id", "at", "payload", "type"],
+        "title": "RepositoryAddedEvent",
+        "type": "object"
+      },
+      "RepositoryEventPayload": {
+        "properties": {
+          "repository_id": { "title": "Repository Id", "type": "string" }
+        },
+        "required": ["repository_id"],
+        "title": "RepositoryEventPayload",
+        "type": "object"
+      },
+      "RepositoryIndexChangedEvent": {
+        "description": "An index attempt ended: its tree's index is ready, or the attempt failed. \"Updating\" is\nno event: the repository's tree is then not its ready index's tree.",
+        "properties": {
+          "at": { "format": "date-time", "title": "At", "type": "string" },
+          "id": { "title": "Id", "type": "integer" },
+          "payload": { "$ref": "#/components/schemas/IndexChangedPayload" },
+          "repository_id": { "title": "Repository Id", "type": "string" },
+          "run_id": { "title": "Run Id", "type": "null" },
+          "type": {
+            "const": "repository.index_changed",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": ["id", "type", "run_id", "repository_id", "at", "payload"],
+        "title": "RepositoryIndexChangedEvent",
+        "type": "object"
+      },
+      "RepositoryModelChangedEvent": {
+        "description": "A derive run published a new revision of the repository's model. A run that changed\nnothing announces none.",
+        "properties": {
+          "at": { "format": "date-time", "title": "At", "type": "string" },
+          "id": { "title": "Id", "type": "integer" },
+          "payload": {
+            "$ref": "#/components/schemas/RepositoryModelChangedPayload"
+          },
+          "repository_id": { "title": "Repository Id", "type": "string" },
+          "run_id": { "title": "Run Id", "type": "null" },
+          "type": {
+            "const": "repository.model_changed",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": ["id", "type", "run_id", "repository_id", "at", "payload"],
+        "title": "RepositoryModelChangedEvent",
+        "type": "object"
+      },
+      "RepositoryModelChangedPayload": {
+        "properties": {
+          "repository_id": { "title": "Repository Id", "type": "string" },
+          "revision_id": { "title": "Revision Id", "type": "string" }
+        },
+        "required": ["repository_id", "revision_id"],
+        "title": "RepositoryModelChangedPayload",
+        "type": "object"
+      },
+      "RepositoryOut": {
+        "properties": {
+          "added_at": {
+            "format": "date-time",
+            "title": "Added At",
+            "type": "string"
+          },
+          "id": { "title": "Id", "type": "string" },
+          "index": { "$ref": "#/components/schemas/IndexOut" },
+          "last_run": {
+            "anyOf": [
+              { "$ref": "#/components/schemas/RunOut" },
+              { "type": "null" }
+            ]
+          },
+          "name": { "title": "Name", "type": "string" },
+          "observation": {
+            "anyOf": [
+              { "$ref": "#/components/schemas/ObservationOut" },
+              { "type": "null" }
+            ]
+          },
+          "path": { "title": "Path", "type": "string" },
+          "tree": {
+            "anyOf": [
+              { "$ref": "#/components/schemas/TreeOut" },
+              { "type": "null" }
+            ]
+          },
+          "updates": {
+            "enum": ["live", "limited"],
+            "title": "Updates",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "path",
+          "added_at",
+          "tree",
+          "observation",
+          "updates",
+          "last_run",
+          "index"
+        ],
+        "title": "RepositoryOut",
+        "type": "object"
+      },
+      "RepositoryRemovedEvent": {
+        "properties": {
+          "at": { "format": "date-time", "title": "At", "type": "string" },
+          "id": { "title": "Id", "type": "integer" },
+          "payload": { "$ref": "#/components/schemas/RepositoryEventPayload" },
+          "repository_id": { "title": "Repository Id", "type": "string" },
+          "run_id": { "title": "Run Id", "type": "null" },
+          "type": {
+            "const": "repository.removed",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": ["id", "run_id", "repository_id", "at", "payload", "type"],
+        "title": "RepositoryRemovedEvent",
+        "type": "object"
+      },
+      "RepositoryTreeChangedEvent": {
+        "properties": {
+          "at": { "format": "date-time", "title": "At", "type": "string" },
+          "id": { "title": "Id", "type": "integer" },
+          "payload": { "$ref": "#/components/schemas/TreeChangedPayload" },
+          "repository_id": { "title": "Repository Id", "type": "string" },
+          "run_id": { "title": "Run Id", "type": "null" },
+          "type": {
+            "const": "repository.tree_changed",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": ["id", "type", "run_id", "repository_id", "at", "payload"],
+        "title": "RepositoryTreeChangedEvent",
+        "type": "object"
+      },
+      "RunErrorOut": {
+        "properties": {
+          "detail": { "title": "Detail", "type": "string" },
+          "type": { "title": "Type", "type": "string" }
+        },
+        "required": ["type", "detail"],
+        "title": "RunErrorOut",
+        "type": "object"
+      },
+      "RunEventOut": {
+        "description": "One recorded event, as the stream's `data`. The SSE `id` is its `id`, and the SSE `event`\nits `type`.",
+        "discriminator": {
+          "mapping": {
+            "repository.added": "#/components/schemas/RepositoryAddedEvent",
+            "repository.index_changed": "#/components/schemas/RepositoryIndexChangedEvent",
+            "repository.model_changed": "#/components/schemas/RepositoryModelChangedEvent",
+            "repository.removed": "#/components/schemas/RepositoryRemovedEvent",
+            "repository.tree_changed": "#/components/schemas/RepositoryTreeChangedEvent",
+            "run.finished": "#/components/schemas/RunFinishedEvent",
+            "run.queued": "#/components/schemas/RunQueuedEvent",
+            "run.started": "#/components/schemas/RunStartedEvent",
+            "step.finished": "#/components/schemas/StepFinishedEvent",
+            "step.progress": "#/components/schemas/StepProgressEvent",
+            "step.started": "#/components/schemas/StepStartedEvent"
+          },
+          "propertyName": "type"
+        },
+        "oneOf": [
+          { "$ref": "#/components/schemas/RepositoryAddedEvent" },
+          { "$ref": "#/components/schemas/RepositoryRemovedEvent" },
+          { "$ref": "#/components/schemas/RepositoryTreeChangedEvent" },
+          { "$ref": "#/components/schemas/RepositoryIndexChangedEvent" },
+          { "$ref": "#/components/schemas/RepositoryModelChangedEvent" },
+          { "$ref": "#/components/schemas/RunQueuedEvent" },
+          { "$ref": "#/components/schemas/RunStartedEvent" },
+          { "$ref": "#/components/schemas/StepStartedEvent" },
+          { "$ref": "#/components/schemas/StepProgressEvent" },
+          { "$ref": "#/components/schemas/StepFinishedEvent" },
+          { "$ref": "#/components/schemas/RunFinishedEvent" }
+        ],
+        "title": "RunEventOut"
+      },
+      "RunFinishedEvent": {
+        "properties": {
+          "at": { "format": "date-time", "title": "At", "type": "string" },
+          "id": { "title": "Id", "type": "integer" },
+          "payload": { "$ref": "#/components/schemas/RunFinishedPayload" },
+          "repository_id": { "title": "Repository Id", "type": "string" },
+          "run_id": { "title": "Run Id", "type": "string" },
+          "type": { "const": "run.finished", "title": "Type", "type": "string" }
+        },
+        "required": ["id", "run_id", "repository_id", "at", "type", "payload"],
+        "title": "RunFinishedEvent",
+        "type": "object"
+      },
+      "RunFinishedPayload": {
+        "properties": {
+          "error": {
+            "anyOf": [
+              { "$ref": "#/components/schemas/RunErrorOut" },
+              { "type": "null" }
+            ]
+          },
+          "status": {
+            "enum": ["succeeded", "failed", "cancelled", "interrupted"],
+            "title": "Status",
+            "type": "string"
+          },
+          "tree_id": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "title": "Tree Id"
+          }
+        },
+        "required": ["status", "tree_id", "error"],
+        "title": "RunFinishedPayload",
+        "type": "object"
+      },
+      "RunOut": {
+        "properties": {
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "error": {
+            "anyOf": [
+              { "$ref": "#/components/schemas/RunErrorOut" },
+              { "type": "null" }
+            ]
+          },
+          "finished_at": {
+            "anyOf": [
+              { "format": "date-time", "type": "string" },
+              { "type": "null" }
+            ],
+            "title": "Finished At"
+          },
+          "id": { "title": "Id", "type": "string" },
+          "kind": {
+            "enum": ["scan", "derive"],
+            "title": "Kind",
+            "type": "string"
+          },
+          "repository_id": { "title": "Repository Id", "type": "string" },
+          "started_at": {
+            "anyOf": [
+              { "format": "date-time", "type": "string" },
+              { "type": "null" }
+            ],
+            "title": "Started At"
+          },
+          "status": {
+            "enum": [
+              "queued",
+              "running",
+              "succeeded",
+              "failed",
+              "cancelled",
+              "interrupted"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "steps": {
+            "items": { "$ref": "#/components/schemas/RunStepOut" },
+            "title": "Steps",
+            "type": "array"
+          },
+          "tree_id": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "title": "Tree Id"
+          },
+          "trigger": {
+            "enum": ["added", "manual"],
+            "title": "Trigger",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "repository_id",
+          "kind",
+          "trigger",
+          "status",
+          "created_at",
+          "started_at",
+          "finished_at",
+          "tree_id",
+          "error",
+          "steps"
+        ],
+        "title": "RunOut",
+        "type": "object"
+      },
+      "RunQueuedEvent": {
+        "properties": {
+          "at": { "format": "date-time", "title": "At", "type": "string" },
+          "id": { "title": "Id", "type": "integer" },
+          "payload": { "$ref": "#/components/schemas/RunQueuedPayload" },
+          "repository_id": { "title": "Repository Id", "type": "string" },
+          "run_id": { "title": "Run Id", "type": "string" },
+          "type": { "const": "run.queued", "title": "Type", "type": "string" }
+        },
+        "required": ["id", "run_id", "repository_id", "at", "type", "payload"],
+        "title": "RunQueuedEvent",
+        "type": "object"
+      },
+      "RunQueuedPayload": {
+        "properties": {
+          "kind": {
+            "enum": ["scan", "derive"],
+            "title": "Kind",
+            "type": "string"
+          }
+        },
+        "required": ["kind"],
+        "title": "RunQueuedPayload",
+        "type": "object"
+      },
+      "RunStartedEvent": {
+        "properties": {
+          "at": { "format": "date-time", "title": "At", "type": "string" },
+          "id": { "title": "Id", "type": "integer" },
+          "payload": { "$ref": "#/components/schemas/RunStartedPayload" },
+          "repository_id": { "title": "Repository Id", "type": "string" },
+          "run_id": { "title": "Run Id", "type": "string" },
+          "type": { "const": "run.started", "title": "Type", "type": "string" }
+        },
+        "required": ["id", "run_id", "repository_id", "at", "type", "payload"],
+        "title": "RunStartedEvent",
+        "type": "object"
+      },
+      "RunStartedPayload": {
+        "properties": {},
+        "title": "RunStartedPayload",
+        "type": "object"
+      },
+      "RunStepOut": {
+        "properties": {
+          "done": {
+            "anyOf": [{ "type": "integer" }, { "type": "null" }],
+            "title": "Done"
+          },
+          "error": {
+            "anyOf": [
+              { "$ref": "#/components/schemas/RunErrorOut" },
+              { "type": "null" }
+            ]
+          },
+          "finished_at": {
+            "anyOf": [
+              { "format": "date-time", "type": "string" },
+              { "type": "null" }
+            ],
+            "title": "Finished At"
+          },
+          "name": { "title": "Name", "type": "string" },
+          "started_at": {
+            "anyOf": [
+              { "format": "date-time", "type": "string" },
+              { "type": "null" }
+            ],
+            "title": "Started At"
+          },
+          "status": {
+            "enum": [
+              "pending",
+              "running",
+              "succeeded",
+              "failed",
+              "cancelled",
+              "interrupted",
+              "skipped"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "total": {
+            "anyOf": [{ "type": "integer" }, { "type": "null" }],
+            "title": "Total"
+          }
+        },
+        "required": [
+          "name",
+          "status",
+          "done",
+          "total",
+          "started_at",
+          "finished_at",
+          "error"
+        ],
+        "title": "RunStepOut",
+        "type": "object"
+      },
+      "ScanErrorOut": {
+        "properties": {
+          "detail": { "title": "Detail", "type": "string" },
+          "type": {
+            "enum": ["folder-missing", "folder-unreadable", "internal-error"],
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": ["type", "detail"],
+        "title": "ScanErrorOut",
+        "type": "object"
+      },
+      "SiteOut": {
+        "description": "One import behind a relation.",
+        "properties": {
+          "lines": {
+            "items": { "type": "integer" },
+            "title": "Lines",
+            "type": "array"
+          },
+          "source": { "title": "Source", "type": "string" },
+          "target": { "title": "Target", "type": "string" },
+          "type_only": { "title": "Type Only", "type": "boolean" }
+        },
+        "required": ["source", "target", "lines", "type_only"],
+        "title": "SiteOut",
+        "type": "object"
+      },
+      "SkipCountsOut": {
+        "description": "How many paths a scan left out, by kind: all eight, zeros included.",
+        "properties": {
+          "case_collision": { "title": "Case Collision", "type": "integer" },
+          "nested_repository": {
+            "title": "Nested Repository",
+            "type": "integer"
+          },
+          "not_downloaded": { "title": "Not Downloaded", "type": "integer" },
+          "special_file": { "title": "Special File", "type": "integer" },
+          "submodule": { "title": "Submodule", "type": "integer" },
+          "unencodable_name": {
+            "title": "Unencodable Name",
+            "type": "integer"
+          },
+          "unreadable": { "title": "Unreadable", "type": "integer" },
+          "unstable": { "title": "Unstable", "type": "integer" }
+        },
+        "required": [
+          "submodule",
+          "nested_repository",
+          "special_file",
+          "unencodable_name",
+          "case_collision",
+          "unstable",
+          "unreadable",
+          "not_downloaded"
+        ],
+        "title": "SkipCountsOut",
+        "type": "object"
+      },
+      "SkipOut": {
+        "properties": {
+          "kind": {
+            "enum": [
+              "submodule",
+              "nested-repository",
+              "special-file",
+              "unencodable-name",
+              "case-collision",
+              "unstable",
+              "unreadable",
+              "not-downloaded"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "path": { "title": "Path", "type": "string" },
+          "target": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "title": "Target"
+          }
+        },
+        "required": ["path", "kind", "target"],
+        "title": "SkipOut",
+        "type": "object"
+      },
+      "SpanOut": {
+        "description": "Lines, 1-based and inclusive.",
+        "properties": {
+          "end_line": { "title": "End Line", "type": "integer" },
+          "start_line": { "title": "Start Line", "type": "integer" }
+        },
+        "required": ["start_line", "end_line"],
+        "title": "SpanOut",
+        "type": "object"
+      },
+      "StepFinishedEvent": {
+        "properties": {
+          "at": { "format": "date-time", "title": "At", "type": "string" },
+          "id": { "title": "Id", "type": "integer" },
+          "payload": { "$ref": "#/components/schemas/StepFinishedPayload" },
+          "repository_id": { "title": "Repository Id", "type": "string" },
+          "run_id": { "title": "Run Id", "type": "string" },
+          "type": {
+            "const": "step.finished",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": ["id", "run_id", "repository_id", "at", "type", "payload"],
+        "title": "StepFinishedEvent",
+        "type": "object"
+      },
+      "StepFinishedPayload": {
+        "properties": {
+          "error": {
+            "anyOf": [
+              { "$ref": "#/components/schemas/RunErrorOut" },
+              { "type": "null" }
+            ]
+          },
+          "status": {
+            "enum": ["succeeded", "failed"],
+            "title": "Status",
+            "type": "string"
+          },
+          "step": { "title": "Step", "type": "string" }
+        },
+        "required": ["step", "status", "error"],
+        "title": "StepFinishedPayload",
+        "type": "object"
+      },
+      "StepProgressEvent": {
+        "properties": {
+          "at": { "format": "date-time", "title": "At", "type": "string" },
+          "id": { "title": "Id", "type": "integer" },
+          "payload": { "$ref": "#/components/schemas/StepProgressPayload" },
+          "repository_id": { "title": "Repository Id", "type": "string" },
+          "run_id": { "title": "Run Id", "type": "string" },
+          "type": {
+            "const": "step.progress",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": ["id", "run_id", "repository_id", "at", "type", "payload"],
+        "title": "StepProgressEvent",
+        "type": "object"
+      },
+      "StepProgressPayload": {
+        "properties": {
+          "done": { "title": "Done", "type": "integer" },
+          "step": { "title": "Step", "type": "string" },
+          "total": {
+            "anyOf": [{ "type": "integer" }, { "type": "null" }],
+            "title": "Total"
+          }
+        },
+        "required": ["step", "done", "total"],
+        "title": "StepProgressPayload",
+        "type": "object"
+      },
+      "StepStartedEvent": {
+        "properties": {
+          "at": { "format": "date-time", "title": "At", "type": "string" },
+          "id": { "title": "Id", "type": "integer" },
+          "payload": { "$ref": "#/components/schemas/StepStartedPayload" },
+          "repository_id": { "title": "Repository Id", "type": "string" },
+          "run_id": { "title": "Run Id", "type": "string" },
+          "type": { "const": "step.started", "title": "Type", "type": "string" }
+        },
+        "required": ["id", "run_id", "repository_id", "at", "type", "payload"],
+        "title": "StepStartedEvent",
+        "type": "object"
+      },
+      "StepStartedPayload": {
+        "properties": { "step": { "title": "Step", "type": "string" } },
+        "required": ["step"],
+        "title": "StepStartedPayload",
+        "type": "object"
+      },
+      "TreeChangedPayload": {
+        "properties": {
+          "error": {
+            "anyOf": [
+              { "$ref": "#/components/schemas/ScanErrorOut" },
+              { "type": "null" }
+            ]
+          },
+          "observation_id": { "title": "Observation Id", "type": "string" },
+          "repository_id": { "title": "Repository Id", "type": "string" },
+          "skipped": { "$ref": "#/components/schemas/SkipCountsOut" },
+          "tree_id": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "title": "Tree Id"
+          }
+        },
+        "required": [
+          "repository_id",
+          "observation_id",
+          "tree_id",
+          "skipped",
+          "error"
+        ],
+        "title": "TreeChangedPayload",
+        "type": "object"
+      },
+      "TreeOut": {
+        "description": "A version of a repository's files, named by their content: a tree is its content.",
+        "properties": {
+          "file_count": { "title": "File Count", "type": "integer" },
+          "id": { "title": "Id", "type": "string" },
+          "root_hash": { "title": "Root Hash", "type": "string" },
+          "total_bytes": { "title": "Total Bytes", "type": "integer" }
+        },
+        "required": ["id", "root_hash", "file_count", "total_bytes"],
+        "title": "TreeOut",
+        "type": "object"
+      }
+    }
+  },
+  "info": { "title": "mage-toolkit", "version": "0.1.0" },
+  "openapi": "3.1.0",
+  "paths": {
+    "/api/browse": {
+      "get": {
+        "description": "The visible sub-folders of `path` (the start folder when omitted): any folder MAGE can\nread. Viewing only: nothing changes.",
+        "operationId": "browseDirectories",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "path",
+            "required": false,
+            "schema": {
+              "anyOf": [{ "type": "string" }, { "type": "null" }],
+              "title": "Path"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/DirectoryListingOut" }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": { "$ref": "#/components/schemas/Problem" }
+              }
+            },
+            "description": "MAGE cannot read this folder"
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": { "$ref": "#/components/schemas/Problem" }
+              }
+            },
+            "description": "No such folder"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": { "$ref": "#/components/schemas/Problem" }
+              }
+            },
+            "description": "Invalid request; Not a folder"
+          }
+        },
+        "summary": "Browse Directories",
+        "tags": ["browse"]
+      }
+    },
+    "/api/events": {
+      "get": {
+        "description": "Every recorded event as it happens: `id` is the event's id, `event` its type and `data` a\n`RunEventOut`. With `Last-Event-ID`, the events after it are replayed first. Comments\n(`connected`, `heartbeat`, `ping`) carry no event. The stream never ends on its own.",
+        "operationId": "streamEvents",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "last-event-id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                { "minimum": 0, "type": "integer" },
+                { "type": "null" }
+              ],
+              "title": "Last-Event-Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "text/event-stream": {
+                "itemSchema": {
+                  "properties": {
+                    "data": {
+                      "contentMediaType": "application/json",
+                      "contentSchema": {
+                        "$ref": "#/components/schemas/RunEventOut"
+                      },
+                      "type": "string"
+                    },
+                    "event": { "type": "string" },
+                    "id": { "type": "string" },
+                    "retry": { "minimum": 0, "type": "integer" }
+                  },
+                  "required": ["data"],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": { "$ref": "#/components/schemas/Problem" }
+              }
+            },
+            "description": "Invalid request"
+          }
+        },
+        "summary": "Stream Events",
+        "tags": ["events"]
+      }
+    },
+    "/api/health": {
+      "get": {
+        "operationId": "getHealth",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HealthOut" }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HealthOut" }
+              }
+            },
+            "description": "One or more components are down"
+          }
+        },
+        "summary": "Get Health",
+        "tags": ["health"]
+      }
+    },
+    "/api/repositories": {
+      "get": {
+        "description": "Every repository with its latest tree, observation and index. Viewing starts no scan and\nno index.",
+        "operationId": "listRepositories",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": { "$ref": "#/components/schemas/RepositoryOut" },
+                  "title": "Response Listrepositories",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "List Repositories",
+        "tags": ["repositories"]
+      },
+      "post": {
+        "description": "Adds the folder at `path`, read in place (any folder; git optional), starts watching it\nand starts its first scan run.",
+        "operationId": "addRepository",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/AddRepositoryIn" }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/AddRepositoryOut" }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": { "$ref": "#/components/schemas/Problem" }
+              }
+            },
+            "description": "MAGE cannot read this folder"
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": { "$ref": "#/components/schemas/Problem" }
+              }
+            },
+            "description": "No such folder"
+          },
+          "409": {
+            "content": {
+              "application/problem+json": {
+                "schema": { "$ref": "#/components/schemas/Problem" }
+              }
+            },
+            "description": "Already added"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": { "$ref": "#/components/schemas/Problem" }
+              }
+            },
+            "description": "Bare repositories are not supported; Invalid request; MAGE cannot add this folder; Not a folder"
+          }
+        },
+        "summary": "Add Repository",
+        "tags": ["repositories"]
+      }
+    },
+    "/api/repositories/{repository_id}": {
+      "delete": {
+        "description": "Stops watching and indexing the repository, cancels its runs, then forgets it, its history\nand its code maps. The folder on disk is never touched.",
+        "operationId": "removeRepository",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "repository_id",
+            "required": true,
+            "schema": { "title": "Repository Id", "type": "string" }
+          }
+        ],
+        "responses": {
+          "204": { "description": "Successful Response" },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": { "$ref": "#/components/schemas/Problem" }
+              }
+            },
+            "description": "Repository not found"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": { "$ref": "#/components/schemas/Problem" }
+              }
+            },
+            "description": "Invalid request"
+          }
+        },
+        "summary": "Remove Repository",
+        "tags": ["repositories"]
+      },
+      "get": {
+        "description": "The repository with its latest tree, observation and index. Viewing starts no scan and no\nindex.",
+        "operationId": "getRepository",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "repository_id",
+            "required": true,
+            "schema": { "title": "Repository Id", "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/RepositoryOut" }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": { "$ref": "#/components/schemas/Problem" }
+              }
+            },
+            "description": "Repository not found"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": { "$ref": "#/components/schemas/Problem" }
+              }
+            },
+            "description": "Invalid request"
+          }
+        },
+        "summary": "Get Repository",
+        "tags": ["repositories"]
+      }
+    },
+    "/api/repositories/{repository_id}/code-map-view": {
+      "get": {
+        "description": "The repository's saved code map view, exactly as it was stored, or 204 when none is saved.",
+        "operationId": "getCodeMapView",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "repository_id",
+            "required": true,
+            "schema": { "title": "Repository Id", "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/CodeMapViewDocument" }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "204": { "description": "No view is saved for this repository." },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": { "$ref": "#/components/schemas/Problem" }
+              }
+            },
+            "description": "Repository not found"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": { "$ref": "#/components/schemas/Problem" }
+              }
+            },
+            "description": "Invalid request"
+          }
+        },
+        "summary": "Get Code Map View",
+        "tags": ["repositories"]
+      },
+      "put": {
+        "description": "Replaces the repository's saved code map view. The engine checks the integer `version` and\nthat the compact encoding is at most 1 MiB; the rest is the web client's own.",
+        "operationId": "saveCodeMapView",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "repository_id",
+            "required": true,
+            "schema": { "title": "Repository Id", "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/CodeMapViewDocument" }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": { "description": "Successful Response" },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": { "$ref": "#/components/schemas/Problem" }
+              }
+            },
+            "description": "Repository not found"
+          },
+          "413": {
+            "content": {
+              "application/problem+json": {
+                "schema": { "$ref": "#/components/schemas/Problem" }
+              }
+            },
+            "description": "This view is too large to save"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": { "$ref": "#/components/schemas/Problem" }
+              }
+            },
+            "description": "Invalid request"
+          }
+        },
+        "summary": "Save Code Map View",
+        "tags": ["repositories"]
+      }
+    },
+    "/api/repositories/{repository_id}/derive": {
+      "post": {
+        "description": "Queues a manual derive run of the repository's models from its current index (no LLM);\nat most one run per repository is active, a scan included.",
+        "operationId": "startDerive",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "repository_id",
+            "required": true,
+            "schema": { "title": "Repository Id", "type": "string" }
+          }
+        ],
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/RunOut" }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": { "$ref": "#/components/schemas/Problem" }
+              }
+            },
+            "description": "Repository not found"
+          },
+          "409": {
+            "content": {
+              "application/problem+json": {
+                "schema": { "$ref": "#/components/schemas/Problem" }
+              }
+            },
+            "description": "A run is already active; This repository is not indexed yet"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": { "$ref": "#/components/schemas/Problem" }
+              }
+            },
+            "description": "Invalid request"
+          }
+        },
+        "summary": "Start Derive",
+        "tags": ["models"]
+      }
+    },
+    "/api/repositories/{repository_id}/model": {
+      "get": {
+        "description": "The repository's latest structural model shown against `tree`, with the code placed by\nthe model's own rules (`stale` when `tree` is not the one it was derived from), or 204 when\nthe repository has no model.",
+        "operationId": "getModel",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "repository_id",
+            "required": true,
+            "schema": { "title": "Repository Id", "type": "string" }
+          },
+          {
+            "in": "query",
+            "name": "tree",
+            "required": true,
+            "schema": {
+              "maxLength": 64,
+              "minLength": 1,
+              "title": "Tree",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ModelOut" }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "204": {
+            "description": "The repository has no structural model yet."
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": { "$ref": "#/components/schemas/Problem" }
+              }
+            },
+            "description": "Repository not found; This version is not indexed"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": { "$ref": "#/components/schemas/Problem" }
+              }
+            },
+            "description": "Invalid request"
+          }
+        },
+        "summary": "Get Model",
+        "tags": ["models"]
+      }
+    },
+    "/api/repositories/{repository_id}/scan": {
+      "post": {
+        "description": "Queues a manual scan run of the repository (Rescan); at most one run per repository is\nactive.",
+        "operationId": "scanRepository",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "repository_id",
+            "required": true,
+            "schema": { "title": "Repository Id", "type": "string" }
+          }
+        ],
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/RunOut" }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": { "$ref": "#/components/schemas/Problem" }
+              }
+            },
+            "description": "Repository not found"
+          },
+          "409": {
+            "content": {
+              "application/problem+json": {
+                "schema": { "$ref": "#/components/schemas/Problem" }
+              }
+            },
+            "description": "A run is already active"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": { "$ref": "#/components/schemas/Problem" }
+              }
+            },
+            "description": "Invalid request"
+          }
+        },
+        "summary": "Scan Repository",
+        "tags": ["runs"]
+      }
+    },
+    "/api/runs": {
+      "get": {
+        "description": "Runs newest first, of one repository when `repository_id` is given.",
+        "operationId": "listRuns",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "repository_id",
+            "required": false,
+            "schema": {
+              "anyOf": [{ "type": "string" }, { "type": "null" }],
+              "title": "Repository Id"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "maximum": 200,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": { "$ref": "#/components/schemas/RunOut" },
+                  "title": "Response Listruns",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": { "$ref": "#/components/schemas/Problem" }
+              }
+            },
+            "description": "Invalid request"
+          }
+        },
+        "summary": "List Runs",
+        "tags": ["runs"]
+      }
+    },
+    "/api/runs/{run_id}/cancel": {
+      "post": {
+        "description": "Records the run cancelled at once; its job stops at its next step or progress report.",
+        "operationId": "cancelRun",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "run_id",
+            "required": true,
+            "schema": { "title": "Run Id", "type": "string" }
+          }
+        ],
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/RunOut" }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": { "$ref": "#/components/schemas/Problem" }
+              }
+            },
+            "description": "Run not found"
+          },
+          "409": {
+            "content": {
+              "application/problem+json": {
+                "schema": { "$ref": "#/components/schemas/Problem" }
+              }
+            },
+            "description": "The run has already finished"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": { "$ref": "#/components/schemas/Problem" }
+              }
+            },
+            "description": "Invalid request"
+          }
+        },
+        "summary": "Cancel Run",
+        "tags": ["runs"]
+      }
+    },
+    "/api/trees/{tree_id}/code-map": {
+      "get": {
+        "description": "The tree's code map, exactly as the indexer stored it.",
+        "operationId": "getCodeMap",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "tree_id",
+            "required": true,
+            "schema": {
+              "maxLength": 64,
+              "minLength": 1,
+              "title": "Tree Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/CodeMapOut" }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": { "$ref": "#/components/schemas/Problem" }
+              }
+            },
+            "description": "This version is not indexed"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": { "$ref": "#/components/schemas/Problem" }
+              }
+            },
+            "description": "Invalid request"
+          }
+        },
+        "summary": "Get Code Map",
+        "tags": ["trees"]
+      }
+    },
+    "/api/trees/{tree_id}/excerpt": {
+      "get": {
+        "description": "A node's source: a module's whole file, a class's or function's span. A file edited since\nthe tree answers `changed` without text.",
+        "operationId": "getCodeExcerpt",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "tree_id",
+            "required": true,
+            "schema": {
+              "maxLength": 64,
+              "minLength": 1,
+              "title": "Tree Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "maxLength": 1024,
+              "minLength": 1,
+              "title": "Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ExcerptOut" }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": { "$ref": "#/components/schemas/Problem" }
+              }
+            },
+            "description": "No such node; This version is not indexed"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": { "$ref": "#/components/schemas/Problem" }
+              }
+            },
+            "description": "Invalid request"
+          }
+        },
+        "summary": "Get Code Excerpt",
+        "tags": ["trees"]
+      }
+    },
+    "/api/trees/{tree_id}/node": {
+      "get": {
+        "description": "A node with its children, definitions and imports either way.",
+        "operationId": "getCodeNode",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "tree_id",
+            "required": true,
+            "schema": {
+              "maxLength": 64,
+              "minLength": 1,
+              "title": "Tree Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "maxLength": 1024,
+              "minLength": 1,
+              "title": "Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/CodeNodeOut" }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": { "$ref": "#/components/schemas/Problem" }
+              }
+            },
+            "description": "No such node; This version is not indexed"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": { "$ref": "#/components/schemas/Problem" }
+              }
+            },
+            "description": "Invalid request"
+          }
+        },
+        "summary": "Get Code Node",
+        "tags": ["trees"]
+      }
+    },
+    "/api/trees/{tree_id}/search": {
+      "get": {
+        "description": "Packages, modules, classes and functions whose name holds `q`, names that start with it\nfirst.",
+        "operationId": "searchCodeNodes",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "tree_id",
+            "required": true,
+            "schema": {
+              "maxLength": 64,
+              "minLength": 1,
+              "title": "Tree Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "q",
+            "required": true,
+            "schema": {
+              "maxLength": 200,
+              "minLength": 1,
+              "title": "Q",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 20,
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/CodeNodeSummaryOut"
+                  },
+                  "title": "Response Searchcodenodes",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": { "$ref": "#/components/schemas/Problem" }
+              }
+            },
+            "description": "This version is not indexed"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": { "$ref": "#/components/schemas/Problem" }
+              }
+            },
+            "description": "Invalid request"
+          }
+        },
+        "summary": "Search Code Nodes",
+        "tags": ["trees"]
+      }
+    }
+  }
+}

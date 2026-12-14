@@ -1,0 +1,218 @@
+[project]
+name = "mage-toolkit"
+version = "0.1.0"
+requires-python = ">=3.14,!=3.14.1"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "pytest",
+    "pytest-asyncio",
+    "ruff",
+    "basedpyright",
+    "import-linter",
+    "mage-core",
+    "mage-indexing",
+    "mage-modeling",
+    "mage-infra",
+    "mage-engine",
+    "httpx>=0.28.1",
+    "hypothesis>=6.170.14,<7",
+    "tree-sitter>=0.25.2,<0.26",
+]
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = ["packages/*", "apps/engine"]
+
+[tool.uv.sources]
+mage-core = { workspace = true }
+mage-indexing = { workspace = true }
+mage-modeling = { workspace = true }
+mage-infra = { workspace = true }
+mage-engine = { workspace = true }
+
+[tool.pytest.ini_options]
+addopts = "--strict-markers --import-mode=importlib"
+testpaths = ["tests", "packages", "apps", "scripts", ".claude/hooks"]
+# warnings are failures to fix (tdd.md: pristine output)
+filterwarnings = ["error"]
+# all async tests use asyncio
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+markers = [
+    "unit: fast, pure tests (tests/unit/)",
+    "integration: tests against real services (tests/integration/)",
+    "e2e: end-to-end tests (tests/e2e/)",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py314"
+# Canonical skills and their packaged mirror (see skills/VENDORED.md and ADR 0065).
+# `force-exclude` makes the exclusion hold for explicit paths too (lefthook passes staged files).
+extend-exclude = [
+    "skills",
+    "packages/infra/src/mage_infra/skills_data",
+    "plugin/skills",
+]
+force-exclude = true
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF", "PT", "N", "ASYNC", "TID"]
+# domain errors are named for the situation (`RepositoryNotFound`), not with an `Error` suffix
+ignore = ["N818"]
+
+[tool.ruff.lint.flake8-tidy-imports]
+ban-relative-imports = "all"
+
+[tool.ruff.lint.flake8-tidy-imports.banned-api]
+"pytest".msg = "Production code never imports pytest (see Fakes over mocks in .claude/rules/tdd.md)."
+"mage_core.testing".msg = "Production code never imports mage_core.testing (see .claude/rules/tdd.md)."
+"mage_infra.testing".msg = "Production code never imports mage_infra.testing (see .claude/rules/tdd.md)."
+"mage_engine.testing".msg = "Production code never imports mage_engine.testing (see .claude/rules/tdd.md)."
+
+[tool.ruff.lint.per-file-ignores]
+# test code and the test-support packages themselves may use pytest and the testing packages
+"**/tests/**" = ["TID251"]
+"**/conftest.py" = ["TID251"]
+"**/testing/**" = ["TID251"]
+
+[tool.basedpyright]
+typeCheckingMode = "strict"
+include = ["packages", "apps", "scripts", ".claude/hooks", "conftest.py"]
+# listing the defaults again: setting `exclude` replaces them
+exclude = [
+    "**/node_modules",
+    "**/__pycache__",
+    "**/.*",
+    "skills",
+    "packages/infra/src/mage_infra/skills_data",
+    "plugin/skills",
+]
+pythonVersion = "3.14"
+
+[tool.importlinter]
+root_packages = ["mage_engine", "mage_infra", "mage_indexing", "mage_modeling", "mage_core"]
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "Layered architecture"
+type = "layers"
+layers = [
+    "mage_engine",
+    "mage_infra",
+    "mage_indexing | mage_modeling",
+    "mage_core",
+]
+
+[[tool.importlinter.contracts]]
+name = "Core, indexing and modeling do no IO"
+type = "forbidden"
+source_modules = ["mage_core", "mage_indexing", "mage_modeling"]
+forbidden_modules = [
+    "sqlalchemy",
+    "aiosqlite",
+    "alembic",
+    "fastapi",
+    "starlette",
+    "uvicorn",
+    "httpx",
+    "platformdirs",
+    "typer",
+    "pydantic_settings",
+    "dbos",
+    "watchfiles",
+    # agent, store and SysML libraries belong to adapters in mage_infra
+    "acp",
+    "opensysml",
+    "mcp",
+    # process, network and database access belong to adapters in mage_infra
+    "subprocess",
+    "socket",
+    "sqlite3",
+]
+
+[[tool.importlinter.contracts]]
+name = "Production code never imports test support"
+type = "forbidden"
+source_modules = ["mage_engine", "mage_infra", "mage_indexing", "mage_modeling"]
+forbidden_modules = ["mage_core.testing", "pytest"]
+
+# mage_infra is not a source here: its own `testing` package is part of it. Ruff's TID251 covers
+# mage_infra production code.
+[[tool.importlinter.contracts]]
+name = "Other layers never import the infra test support"
+type = "forbidden"
+source_modules = ["mage_engine", "mage_indexing", "mage_modeling"]
+forbidden_modules = ["mage_infra.testing"]
+
+# mage_engine is not a source here: its own `testing` package is part of it, so every production
+# module is listed (a unit test, test_import_contracts.py, keeps the list complete).
+[[tool.importlinter.contracts]]
+name = "The engine never imports its own test support"
+type = "forbidden"
+source_modules = [
+    "mage_engine.__main__",
+    "mage_engine.api",
+    "mage_engine.cli",
+    "mage_engine.hooks",
+    "mage_engine.runtime",
+    "mage_engine.services",
+    "mage_engine.settings",
+    "mage_engine.setup",
+]
+forbidden_modules = ["mage_engine.testing"]
+
+# graphify reads files and brings its own import-resolution internals; the one adapter that calls it
+# is the only module allowed to import it.
+[[tool.importlinter.contracts]]
+name = "Only the graphify adapter imports graphify"
+type = "forbidden"
+source_modules = ["mage_engine", "mage_infra", "mage_indexing", "mage_modeling", "mage_core"]
+forbidden_modules = ["graphify"]
+ignore_imports = [
+    "mage_indexing.graphify_adapter -> graphify",
+]
+
+# The MCP server and its stdio bridge are one package, `mage_infra.mcp`: it may import the agents'
+# pieces of work, and nothing under `mage_infra.agents` imports it back.
+[[tool.importlinter.contracts]]
+name = "The agents never import the MCP server"
+type = "forbidden"
+source_modules = ["mage_infra.agents"]
+forbidden_modules = ["mage_infra.mcp"]
+
+# Neutral code-graph path confinement, digest verification, and snippet helpers live in
+# `mage_infra.code_graph`: both `mage_infra.agents` and `mage_infra.mcp` may import it, while
+# `mage_infra.code_graph` imports neither back.
+[[tool.importlinter.contracts]]
+name = "Code graph imports neither agents nor MCP"
+type = "forbidden"
+source_modules = ["mage_infra.code_graph"]
+forbidden_modules = ["mage_infra.agents", "mage_infra.mcp"]
+
+[[tool.importlinter.contracts]]
+name = "Only mage_infra imports the MCP SDK"
+type = "forbidden"
+source_modules = ["mage_engine", "mage_indexing", "mage_modeling", "mage_core"]
+forbidden_modules = ["mcp"]
+allow_indirect_imports = true
+
+# The ACP library is the protocol of the coding agents a piece of work runs in. Its one adapter,
+# `mage_infra.agents.acp` with its client side, what it reads of answers and its running process,
+# and the scripted agent of the tests are the only modules that may import it.
+[[tool.importlinter.contracts]]
+name = "Only the ACP adapter and the scripted ACP agent import the ACP library"
+type = "forbidden"
+source_modules = ["mage_engine", "mage_infra", "mage_indexing", "mage_modeling", "mage_core"]
+forbidden_modules = ["acp"]
+ignore_imports = [
+    "mage_infra.agents.acp -> acp",
+    "mage_infra.agents.acp_answers -> acp",
+    "mage_infra.agents.acp_client -> acp",
+    "mage_infra.agents.acp_running -> acp",
+    "mage_infra.testing.acp_agent -> acp",
+]

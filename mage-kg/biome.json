@@ -1,0 +1,105 @@
+{
+  "files": {
+    "includes": [
+      "apps/web/**",
+      "apps/desktop/**",
+      "package.json",
+      "biome.json",
+      "!**/node_modules",
+      "!**/target",
+      "!**/test-results",
+      "!apps/desktop/src-tauri/gen",
+      "!**/dist",
+      "!**/dist-e2e",
+      "!**/routeTree.gen.ts",
+      "!.beads",
+      "!.claude",
+      "!docs",
+      "!.superpowers",
+      "!.worktrees",
+      "!apps/web/.impeccable",
+      "!apps/web/DESIGN.md",
+      "!**/*.tsbuildinfo",
+      "!pnpm-lock.yaml"
+    ]
+  },
+  "formatter": { "indentStyle": "space", "indentWidth": 2 },
+  "javascript": {
+    "formatter": { "quoteStyle": "single", "semicolons": "asNeeded" }
+  },
+  "css": { "parser": { "tailwindDirectives": true } },
+  "linter": { "enabled": true, "rules": {} },
+  "overrides": [
+    {
+      "includes": ["apps/web/src/features/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["@/app", "@/app/**", "../**/app", "../**/app/**"],
+                    "message": "A feature never imports the app layer: the import direction is app -> features -> shared. Move what it needs to src/shared/."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["apps/web/src/shared/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "@/app",
+                      "@/app/**",
+                      "../**/app",
+                      "../**/app/**",
+                      "@/features",
+                      "@/features/**",
+                      "../**/features",
+                      "../**/features/**"
+                    ],
+                    "message": "Shared code never imports the app or a feature: the import direction is app -> features -> shared."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["apps/web/src/components/ui/**"],
+      "linter": {
+        "rules": {
+          "a11y": {
+            "useFocusableInteractive": "off",
+            "useKeyWithClickEvents": "off",
+            "useSemanticElements": "off"
+          },
+          "suspicious": { "noDocumentCookie": "off" }
+        }
+      }
+    },
+    {
+      "includes": ["apps/web/src/shared/api/generated/**"],
+      "linter": {
+        "rules": {
+          "style": { "useTemplate": "off" },
+          "suspicious": { "noConfusingVoidType": "off" }
+        }
+      }
+    }
+  ]
+}

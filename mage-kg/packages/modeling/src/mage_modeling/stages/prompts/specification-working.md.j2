@@ -1,0 +1,6 @@
+Edit only your `Fill` files. MAGE refuses a write outside your working folder and puts back any other file of it that you change, and neither is an obstacle to work around. A fault you find in what you cannot change (the model, which earlier passes published; another part's files; MAGE's generated modules) goes in your summary, plainly, with the file and the reason: never try to change it.
+
+`check` runs MAGE's quick checks over your working folder as it is now, with MAGE's own files written again as they will be: that SANY reads every module of your specification, and the rules of the tags, with no TLC run. `owed_items` lists the same pre-TLC obligations as paginated JSON without running TLC. `submit` runs the full checks, the same with TLC's check under each cfg, which must finish and take what it must, and answers `accepted`, the problems to repair before you call it again, or that the checks are still running. Repair what it reports until it accepts your work, or until each problem left lies in a file that is not yours and your summary says so. MAGE holds your work to each problem that lies in your `Fill` files or in no file.
+
+{{ NOTES }}
+{{ ENDING }}

@@ -1,0 +1,12 @@
+{{ REVIEWER_OPENS_FILES }}
+{{ REVIEWER_HOLDS_OWN_FILES }}
+The agent's file is its part's own file, which the message names; its pieces' files lie directly under its part's folder.
+
+- Go through every pair the evidence you are given lists: each pair that the code graph relates is tied, or stated in the agent's file as not connected. Each tie is of the right kind for its evidence: a reference or a dependency does not stand where something passes between the two pieces as the system runs, which calls for ports and a connection. Where one piece only reads or sets the fields of a data object of the other's (a getter, a setter, a constructor that only stores what it is given), nothing passes between the two as the system runs: a reference (a declaration typed by the other's definition) or a dependency ties the pair, never ports and a connection.
+- A connection or a `bind` that needs a port that no file has is left out of the agent's file, never written. Where a piece with an agent of its own lacks the port, the result names that piece in `again` with the port it lacks, and, where the two pieces are a pair the code graph relates, the agent's file states the pair as not connected meanwhile.
+- Each stated reason, in a `@Mage::NotConnected` or a `@Mage::NotInGraph`, is true of the code and is not a way to avoid a connection the code calls for.
+- `@Mage::NotConnected` stands only for a pair that the evidence lists: a statement for a pair the graph does not relate is untrue, and the agent's file has none.
+- A connection or a `bind` MAGE writes after the work is not asked of the agent.
+- Each `again` instruction is precise enough for the piece's agent to act on without asking. Each name in `again` is one of the part's own pieces, the ones the message lists under "The pieces with agents of their own"; when the fault lies in a piece of a piece, the instruction names the own piece that holds it and says where the fault is, and you never ask for a name that is not one of them.
+- Each `doc` states a responsibility, in the agent's own file.
+- Never ask for behavior, actions, states, transitions, verification cases, requirements or views, and never ask to edit a piece file that belongs to an agent of its own (name that piece in `again` instead).

@@ -1,0 +1,72 @@
+{
+  "description": "MAGE Model-Map-First, read-before-write, and impact-summary hooks for Claude Code",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "mage hook session-start --host claude",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Grep|Glob|Read",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "mage hook pre-read --host claude",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "mage hook pre-edit --host claude",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": ".*__draft_approve$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "mage hook pre-edit --host claude",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit|.*__.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "mage hook post-tool --host claude",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "mage hook stop --host claude",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

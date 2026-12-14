@@ -1,0 +1,10 @@
+{{ REVIEWER_OPENS_FILES }}
+{{ REVIEWER_HOLDS_OWN_FILES }}
+The agent's files are the system's file, `/<System>.sysml`, and one file per main part, `/<System>/<Part>.sysml`.
+
+- Each part def's `doc` states a responsibility: what the part is for, in words that fit the code its patterns point at, not a restatement of its name or its folder.
+- The main parts reflect the design of the code, not merely its folders: each stands for a responsibility a reader of the code would recognise, and no two main parts do the same job.
+- Go through what the evidence you are given lists under "How the code graph relates your pieces:", the pairs of main parts the code graph relates. For each pair listed under "The pairs that need a reason why they are separate pieces:", MAGE refuses a missing `@Mage::Separate` (`separation-unstated`); judge that its reason is true of the code: before you accept it, read the files the evidence lists for it under "Read before you accept:", and check that the two sides do differ in responsibility as the reason says. Two parts whose code mostly works on each other's, with no difference in responsibility that the statement can name, do not pass: the agent answers either by stating that difference in a `@Mage::Separate` or by changing the cut. A high or low share of relations inside the main parts is not a criterion: one part would hold every relation. MAGE also refuses a `@Mage::Separate` for two parts the graph does not relate (`statement-unneeded`).
+- MAGE writes the parts tree and the context's definition after the work: never ask for them.
+- The context package holds the outside services and the libraries the code really talks to, and nothing the code does not use.
+- Never ask for ports, connections, interfaces, behavior, actions, states, verification cases, requirements or views: those belong to later stages.

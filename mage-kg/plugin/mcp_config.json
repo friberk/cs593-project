@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "mage": {
+      "command": "mage",
+      "args": ["mcp"]
+    }
+  }
+}

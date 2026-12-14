@@ -1,0 +1,28 @@
+---- MODULE OwnersFill ----
+EXTENDS OwnersState
+
+\* @code ProcessPetCreation_redirectToOwner src/main/java/org/springframework/samples/petclinic/owner/PetController.java processCreationForm "return \"redirect:/owners/{ownerId}\";"
+ProcessPetCreation_redirectToOwner_Guard(p) == TRUE
+ProcessPetCreation_redirectToOwner_Effect(p) == UNCHANGED agentVars
+\* @code ProcessPetCreation_showFormWithErrors src/main/java/org/springframework/samples/petclinic/owner/PetController.java processCreationForm "return VIEWS_PETS_CREATE_OR_UPDATE_FORM;"
+ProcessPetCreation_showFormWithErrors_Guard(p) == TRUE
+ProcessPetCreation_showFormWithErrors_Effect(p) == UNCHANGED agentVars
+\* @code ProcessPetCreation_takeRequest src/main/java/org/springframework/samples/petclinic/owner/PetController.java processCreationForm "@PostMapping(\"/pets/new\")"
+ProcessPetCreation_takeRequest_Guard(p, m) == TRUE
+ProcessPetCreation_takeRequest_Effect(p, m) == UNCHANGED agentVars
+\* @code ProcessPetCreation_validateAndSavePet src/main/java/org/springframework/samples/petclinic/owner/PetController.java processCreationForm "this.owners.saveAndFlush(owner);"
+ProcessPetCreation_validateAndSavePet_Guard(p) == TRUE
+ProcessPetCreation_validateAndSavePet_Effect(p) == UNCHANGED agentVars
+\* @code ProcessPetEdit_redirectToOwner src/main/java/org/springframework/samples/petclinic/owner/PetController.java processUpdateForm "return \"redirect:/owners/{ownerId}\";"
+ProcessPetEdit_redirectToOwner_Guard(p) == TRUE
+ProcessPetEdit_redirectToOwner_Effect(p) == UNCHANGED agentVars
+\* @code ProcessPetEdit_showFormWithErrors src/main/java/org/springframework/samples/petclinic/owner/PetController.java processUpdateForm "return VIEWS_PETS_CREATE_OR_UPDATE_FORM;"
+ProcessPetEdit_showFormWithErrors_Guard(p) == TRUE
+ProcessPetEdit_showFormWithErrors_Effect(p) == UNCHANGED agentVars
+\* @code ProcessPetEdit_takeRequest src/main/java/org/springframework/samples/petclinic/owner/PetController.java processUpdateForm "@PostMapping(\"/pets/{petId}/edit\")"
+ProcessPetEdit_takeRequest_Guard(p, m) == TRUE
+ProcessPetEdit_takeRequest_Effect(p, m) == UNCHANGED agentVars
+\* @code ProcessPetEdit_validateAndUpdatePet src/main/java/org/springframework/samples/petclinic/owner/PetController.java processUpdateForm "updatePetDetails(owner, pet);"
+ProcessPetEdit_validateAndUpdatePet_Guard(p) == TRUE
+ProcessPetEdit_validateAndUpdatePet_Effect(p) == UNCHANGED agentVars
+====

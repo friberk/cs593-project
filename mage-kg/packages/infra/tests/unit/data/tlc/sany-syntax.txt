@@ -1,0 +1,27 @@
+
+****** SANY2 Version 2.2 created 08 July 2020
+
+Parsing file /work/Syntax-1/Syntax.tla
+***Parse Error***
+Was expecting "Expression or Instance"
+Encountered "==" at line 3, column 9 and token "==" 
+
+Residual stack trace follows:
+Definition starting at line 3, column 1.
+Module body starting at line 2, column 1.
+Module definition starting at line 1, column 1.
+
+
+Fatal errors while parsing TLA+ spec in file Syntax.tla
+
+In module Syntax
+
+Could not parse module Syntax from file Syntax.tla
+*** Errors: 1
+
+In module Syntax
+
+Could not parse module Syntax from file Syntax.tla
+
+
+

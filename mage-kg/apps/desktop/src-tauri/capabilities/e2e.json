@@ -1,0 +1,13 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "e2e",
+  "description": "The WebDriver bridge, a real window close, whether the window shows, and a real quit, for the desktop smoke tests. Only the e2e config lists it.",
+  "windows": ["main"],
+  "permissions": [
+    "wdio:default",
+    "wdio-webdriver:default",
+    "core:window:allow-close",
+    "core:window:allow-is-visible",
+    "core:app:allow-exit"
+  ]
+}

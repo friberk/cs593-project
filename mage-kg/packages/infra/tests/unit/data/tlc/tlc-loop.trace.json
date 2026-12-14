@@ -1,0 +1,1 @@
+{"counterexample":{"action":[[[1,{"x":0}],{"name":"Flip","location":{"beginLine":7,"beginColumn":9,"endLine":7,"endColumn":18,"module":"Loop"}},[2,{"x":1}]],[[2,{"x":1}],{"name":"Flip","location":{"beginLine":7,"beginColumn":9,"endLine":7,"endColumn":18,"module":"Loop"}},[1,{"x":0}]]],"state":[[1,{"x":0}],[2,{"x":1}]]},"vars":["x"]}

@@ -1,0 +1,16 @@
+
+****** SANY2 Version 2.2 created 08 July 2020
+
+Parsing file /work/Broken-1/Broken.tla
+Parsing file /work/Broken-1/tlc-1/Naturals.tla (jar:file:/tools/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Semantic processing of module Naturals
+Semantic processing of module Broken
+Semantic errors:
+
+*** Errors: 1
+
+line 7, col 14 to line 7, col 14 of module Broken
+
+Unknown operator: `y'.
+
+

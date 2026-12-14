@@ -1,0 +1,13 @@
+{{ REVIEWER_OPENS_FILES }}
+{{ REVIEWER_HOLDS_OWN_FILES }}
+The agent's file is the one the message names (`/Bookshop/PaymentsVerification.sysml`).
+
+- The evidence you are given lists the part's own test files, each with what it relates to in the part's code. Judge only those: a test file that the evidence lists under another part is that part's, and a file it does not list is not judged here.
+- Each case's `doc` says, in one sentence, what its tests check: open each test file the case realizes, whole, and hold the sentence to the assertions. A sentence that claims what no assertion checks does not pass: name the claim. A sentence that leaves out a detail of a test passes when it says what the tests check as a whole.
+- One case is for what one group of tests checks, never a case per test function. Never ask for a case per test function, nor for a test file to be split between cases. Ask for two cases to be merged, or for one to be split, only where its sentence is otherwise untrue of its tests.
+- Each case's subject is what its tests reach most (the agent's part, or a piece modelled in place in its file; at the system, the system's definition), which MAGE decides from the code graph and the exact checks hold (`subject-not-reached-most`): never ask for another subject than the one the checks accept.
+- Each `@Mage::NotVerifying` names a file that checks nothing (a fixture, a helper, a stand-in for a service): open it. A file with an assertion that checks the part's code needs a case, not a statement. Each reason is true of the file.
+- At the system, the case of a test file the evidence relates to no code file may say `@Mage::NotInGraph` with a reason: open the test file. The case passes when the file asserts something of the system and the reason says truly why the graph does not see what it exercises; a file that asserts nothing needs a `@Mage::NotVerifying` instead.
+- Never ask for an objective, a `verify`, a requirement or a verdict: the next pass writes them, and MAGE's checks refuse them here.
+- Never ask for a case for code no test checks: what the tests leave unchecked is a finding MAGE reports, not a gap in this file.
+- Each case's `doc` states a responsibility of the tests in words that fit them, not a restatement of the test file's name.

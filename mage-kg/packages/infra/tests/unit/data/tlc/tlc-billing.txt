@@ -1,0 +1,691 @@
+@!@!@STARTMSG 2262:0 @!@!@
+TLC2 Version 2026.12.03.193208 (rev: 5073dc5)
+@!@!@ENDMSG 2262 @!@!@
+@!@!@STARTMSG 2187:0 @!@!@
+Running breadth-first search Model-Checking with fp 90 and seed -3231581150329675302 with 1 worker on 12 cores with 8192MB heap and 64MB offheap memory [pid: 11504] (Mac OS X 27.2.1 aarch64, Eclipse Adoptium 21.0.13.1 64bit, MSBDiskFPSet, DiskStateQueue).
+@!@!@ENDMSG 2187 @!@!@
+@!@!@STARTMSG 2220:0 @!@!@
+Starting SANY...
+@!@!@ENDMSG 2220 @!@!@
+Parsing file /work/Billing-1/Billing.tla
+Parsing file /work/Billing-1/BillingFill.tla
+Parsing file /work/Billing-1/tlc-1/_JsonTrace.tla (jar:file:/tools/tla2tools.jar!/tla2sany/StandardModules/_JsonTrace.tla)
+Parsing file /work/Billing-1/BillingState.tla
+Parsing file /work/Billing-1/tlc-1/Naturals.tla (jar:file:/tools/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file /work/Billing-1/tlc-1/FiniteSets.tla (jar:file:/tools/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /work/Billing-1/tlc-1/Sequences.tla (jar:file:/tools/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file /work/Billing-1/tlc-1/TLC.tla (jar:file:/tools/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file /work/Billing-1/tlc-1/TLCExt.tla (jar:file:/tools/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file /work/Billing-1/tlc-1/Json.tla (jar:file:/tools/tla2tools.jar!/tla2sany/StandardModules/Json.tla)
+Parsing file /work/Billing-1/tlc-1/Integers.tla (jar:file:/tools/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module BillingState
+Semantic processing of module BillingFill
+Semantic processing of module TLC
+Semantic processing of module Integers
+Semantic processing of module TLCExt
+Semantic processing of module Json
+Semantic processing of module _JsonTrace
+Semantic processing of module Billing
+Linting of module BillingState
+Linting of module BillingFill
+Linting of module TLCExt
+Linting of module Json
+Linting of module _JsonTrace
+Linting of module Billing
+@!@!@STARTMSG 2219:0 @!@!@
+SANY finished.
+@!@!@ENDMSG 2219 @!@!@
+@!@!@STARTMSG 2185:0 @!@!@
+Starting... (2026-12-05 05:31:18)
+@!@!@ENDMSG 2185 @!@!@
+@!@!@STARTMSG 2189:0 @!@!@
+Computing initial states...
+@!@!@ENDMSG 2189 @!@!@
+@!@!@STARTMSG 2190:0 @!@!@
+Finished computing initial states: 1 distinct state generated at 2026-12-05 05:31:18.
+@!@!@ENDMSG 2190 @!@!@
+@!@!@STARTMSG 2110:1 @!@!@
+Invariant InvoiceNumbersUnique is violated.
+@!@!@ENDMSG 2110 @!@!@
+@!@!@STARTMSG 2121:1 @!@!@
+The behavior up to this point is:
+@!@!@ENDMSG 2121 @!@!@
+@!@!@STARTMSG 2217:4 @!@!@
+1: <Initial predicate>
+/\ cur_IssueInvoice = [issueInvoice1 |-> "none", issueInvoice2 |-> "none"]
+/\ counter = 0
+/\ ch_invoices_amount = {}
+/\ invoices = {}
+/\ loaded = [issueInvoice1 |-> 0, issueInvoice2 |-> 0]
+/\ phase = [issueInvoice1 |-> "idle", issueInvoice2 |-> "idle"]
+/\ step_IssueInvoice = [issueInvoice1 |-> "start", issueInvoice2 |-> "start"]
+/\ ch_invoices_invoice = {}
+/\ env_invoices_amount = [r1 |-> 0, r2 |-> 0]
+
+@!@!@ENDMSG 2217 @!@!@
+@!@!@STARTMSG 2217:4 @!@!@
+2: <Env_invoices_amount line 38, col 5 to line 42, col 100 of module Billing>
+/\ cur_IssueInvoice = [issueInvoice1 |-> "none", issueInvoice2 |-> "none"]
+/\ counter = 0
+/\ ch_invoices_amount = {[req |-> "r1"]}
+/\ invoices = {}
+/\ loaded = [issueInvoice1 |-> 0, issueInvoice2 |-> 0]
+/\ phase = [issueInvoice1 |-> "idle", issueInvoice2 |-> "idle"]
+/\ step_IssueInvoice = [issueInvoice1 |-> "start", issueInvoice2 |-> "start"]
+/\ ch_invoices_invoice = {}
+/\ env_invoices_amount = [r1 |-> 1, r2 |-> 0]
+
+@!@!@ENDMSG 2217 @!@!@
+@!@!@STARTMSG 2217:4 @!@!@
+3: <IssueInvoice_takeRequest("issueInvoice1") line 22, col 5 to line 30, col 48 of module Billing>
+/\ cur_IssueInvoice = [issueInvoice1 |-> "r1", issueInvoice2 |-> "none"]
+/\ counter = 0
+/\ ch_invoices_amount = {}
+/\ invoices = {}
+/\ loaded = [issueInvoice1 |-> 0, issueInvoice2 |-> 0]
+/\ phase = [issueInvoice1 |-> "toLoad", issueInvoice2 |-> "idle"]
+/\ step_IssueInvoice = [issueInvoice1 |-> "takeRequest", issueInvoice2 |-> "start"]
+/\ ch_invoices_invoice = {}
+/\ env_invoices_amount = [r1 |-> 1, r2 |-> 0]
+
+@!@!@ENDMSG 2217 @!@!@
+@!@!@STARTMSG 2217:4 @!@!@
+4: <IssueInvoice_Load("issueInvoice1") line 46, col 5 to line 49, col 59 of module BillingFill>
+/\ cur_IssueInvoice = [issueInvoice1 |-> "r1", issueInvoice2 |-> "none"]
+/\ counter = 0
+/\ ch_invoices_amount = {}
+/\ invoices = {}
+/\ loaded = [issueInvoice1 |-> 0, issueInvoice2 |-> 0]
+/\ phase = [issueInvoice1 |-> "toStore", issueInvoice2 |-> "idle"]
+/\ step_IssueInvoice = [issueInvoice1 |-> "takeRequest", issueInvoice2 |-> "start"]
+/\ ch_invoices_invoice = {}
+/\ env_invoices_amount = [r1 |-> 1, r2 |-> 0]
+
+@!@!@ENDMSG 2217 @!@!@
+@!@!@STARTMSG 2217:4 @!@!@
+5: <IssueInvoice_Store("issueInvoice1") line 54, col 5 to line 57, col 58 of module BillingFill>
+/\ cur_IssueInvoice = [issueInvoice1 |-> "r1", issueInvoice2 |-> "none"]
+/\ counter = 1
+/\ ch_invoices_amount = {}
+/\ invoices = {}
+/\ loaded = [issueInvoice1 |-> 0, issueInvoice2 |-> 0]
+/\ phase = [issueInvoice1 |-> "stored", issueInvoice2 |-> "idle"]
+/\ step_IssueInvoice = [issueInvoice1 |-> "takeRequest", issueInvoice2 |-> "start"]
+/\ ch_invoices_invoice = {}
+/\ env_invoices_amount = [r1 |-> 1, r2 |-> 0]
+
+@!@!@ENDMSG 2217 @!@!@
+@!@!@STARTMSG 2217:4 @!@!@
+6: <Env_invoices_amount line 38, col 5 to line 42, col 100 of module Billing>
+/\ cur_IssueInvoice = [issueInvoice1 |-> "r1", issueInvoice2 |-> "none"]
+/\ counter = 1
+/\ ch_invoices_amount = {[req |-> "r2"]}
+/\ invoices = {}
+/\ loaded = [issueInvoice1 |-> 0, issueInvoice2 |-> 0]
+/\ phase = [issueInvoice1 |-> "stored", issueInvoice2 |-> "idle"]
+/\ step_IssueInvoice = [issueInvoice1 |-> "takeRequest", issueInvoice2 |-> "start"]
+/\ ch_invoices_invoice = {}
+/\ env_invoices_amount = [r1 |-> 1, r2 |-> 1]
+
+@!@!@ENDMSG 2217 @!@!@
+@!@!@STARTMSG 2217:4 @!@!@
+7: <IssueInvoice_takeRequest("issueInvoice2") line 22, col 5 to line 30, col 48 of module Billing>
+/\ cur_IssueInvoice = [issueInvoice1 |-> "r1", issueInvoice2 |-> "r2"]
+/\ counter = 1
+/\ ch_invoices_amount = {}
+/\ invoices = {}
+/\ loaded = [issueInvoice1 |-> 0, issueInvoice2 |-> 0]
+/\ phase = [issueInvoice1 |-> "stored", issueInvoice2 |-> "toLoad"]
+/\ step_IssueInvoice = [issueInvoice1 |-> "takeRequest", issueInvoice2 |-> "takeRequest"]
+/\ ch_invoices_invoice = {}
+/\ env_invoices_amount = [r1 |-> 1, r2 |-> 1]
+
+@!@!@ENDMSG 2217 @!@!@
+@!@!@STARTMSG 2217:4 @!@!@
+8: <IssueInvoice_Load("issueInvoice2") line 46, col 5 to line 49, col 59 of module BillingFill>
+/\ cur_IssueInvoice = [issueInvoice1 |-> "r1", issueInvoice2 |-> "r2"]
+/\ counter = 1
+/\ ch_invoices_amount = {}
+/\ invoices = {}
+/\ loaded = [issueInvoice1 |-> 0, issueInvoice2 |-> 1]
+/\ phase = [issueInvoice1 |-> "stored", issueInvoice2 |-> "toStore"]
+/\ step_IssueInvoice = [issueInvoice1 |-> "takeRequest", issueInvoice2 |-> "takeRequest"]
+/\ ch_invoices_invoice = {}
+/\ env_invoices_amount = [r1 |-> 1, r2 |-> 1]
+
+@!@!@ENDMSG 2217 @!@!@
+@!@!@STARTMSG 2217:4 @!@!@
+9: <IssueInvoice_Store("issueInvoice2") line 54, col 5 to line 57, col 58 of module BillingFill>
+/\ cur_IssueInvoice = [issueInvoice1 |-> "r1", issueInvoice2 |-> "r2"]
+/\ counter = 2
+/\ ch_invoices_amount = {}
+/\ invoices = {}
+/\ loaded = [issueInvoice1 |-> 0, issueInvoice2 |-> 1]
+/\ phase = [issueInvoice1 |-> "stored", issueInvoice2 |-> "stored"]
+/\ step_IssueInvoice = [issueInvoice1 |-> "takeRequest", issueInvoice2 |-> "takeRequest"]
+/\ ch_invoices_invoice = {}
+/\ env_invoices_amount = [r1 |-> 1, r2 |-> 1]
+
+@!@!@ENDMSG 2217 @!@!@
+@!@!@STARTMSG 2217:4 @!@!@
+10: <IssueInvoice_issue("issueInvoice1") line 12, col 5 to line 17, col 35 of module Billing>
+/\ cur_IssueInvoice = [issueInvoice1 |-> "r1", issueInvoice2 |-> "r2"]
+/\ counter = 2
+/\ ch_invoices_amount = {}
+/\ invoices = {<<"r1", 2>>}
+/\ loaded = [issueInvoice1 |-> 0, issueInvoice2 |-> 1]
+/\ phase = [issueInvoice1 |-> "idle", issueInvoice2 |-> "stored"]
+/\ step_IssueInvoice = [issueInvoice1 |-> "issue", issueInvoice2 |-> "takeRequest"]
+/\ ch_invoices_invoice = {[req |-> "r1"]}
+/\ env_invoices_amount = [r1 |-> 1, r2 |-> 1]
+
+@!@!@ENDMSG 2217 @!@!@
+@!@!@STARTMSG 2217:4 @!@!@
+11: <IssueInvoice_issue("issueInvoice2") line 12, col 5 to line 17, col 35 of module Billing>
+/\ cur_IssueInvoice = [issueInvoice1 |-> "r1", issueInvoice2 |-> "r2"]
+/\ counter = 2
+/\ ch_invoices_amount = {}
+/\ invoices = {<<"r1", 2>>, <<"r2", 2>>}
+/\ loaded = [issueInvoice1 |-> 0, issueInvoice2 |-> 1]
+/\ phase = [issueInvoice1 |-> "idle", issueInvoice2 |-> "idle"]
+/\ step_IssueInvoice = [issueInvoice1 |-> "issue", issueInvoice2 |-> "issue"]
+/\ ch_invoices_invoice = {[req |-> "r1"], [req |-> "r2"]}
+/\ env_invoices_amount = [r1 |-> 1, r2 |-> 1]
+
+@!@!@ENDMSG 2217 @!@!@
+"CounterExample written: trace.json"
+@!@!@STARTMSG 2201:0 @!@!@
+The coverage statistics at 2026-12-05 05:31:18 (see https://explain.tlapl.us/module-coverage-statistics for how to interpret the following statistics).
+@!@!@ENDMSG 2201 @!@!@
+@!@!@STARTMSG 2779:0 @!@!@
+<cur_IssueInvoice line 26, col 30 to line 26, col 45 of module BillingState>: 7
+@!@!@ENDMSG 2779 @!@!@
+@!@!@STARTMSG 2779:0 @!@!@
+<counter line 10, col 11 to line 10, col 17 of module BillingFill>: 3
+@!@!@ENDMSG 2779 @!@!@
+@!@!@STARTMSG 2779:0 @!@!@
+<ch_invoices_amount line 26, col 48 to line 26, col 65 of module BillingState>: 4
+@!@!@ENDMSG 2779 @!@!@
+@!@!@STARTMSG 2779:0 @!@!@
+<invoices line 10, col 35 to line 10, col 42 of module BillingFill>: 6
+@!@!@ENDMSG 2779 @!@!@
+@!@!@STARTMSG 2779:0 @!@!@
+<loaded line 10, col 20 to line 10, col 25 of module BillingFill>: 3
+@!@!@ENDMSG 2779 @!@!@
+@!@!@STARTMSG 2779:0 @!@!@
+<phase line 10, col 28 to line 10, col 32 of module BillingFill>: 16
+@!@!@ENDMSG 2779 @!@!@
+@!@!@STARTMSG 2779:0 @!@!@
+<step_IssueInvoice line 26, col 11 to line 26, col 27 of module BillingState>: 9
+@!@!@ENDMSG 2779 @!@!@
+@!@!@STARTMSG 2779:0 @!@!@
+<ch_invoices_invoice line 26, col 68 to line 26, col 86 of module BillingState>: 4
+@!@!@ENDMSG 2779 @!@!@
+@!@!@STARTMSG 2779:0 @!@!@
+<env_invoices_amount line 26, col 89 to line 26, col 107 of module BillingState>: 3
+@!@!@ENDMSG 2779 @!@!@
+@!@!@STARTMSG 2773:0 @!@!@
+<Init line 52, col 1 to line 52, col 4 of module Billing>: 3:3
+@!@!@ENDMSG 2773 @!@!@
+@!@!@STARTMSG 2775:0 @!@!@
+  line 47, col 28 to line 47, col 63 of module Billing: 3:6
+@!@!@ENDMSG 2775 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |line 47, col 35 to line 47, col 50 of module Billing: 3
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2775:0 @!@!@
+  ||line 64, col 41 to line 64, col 74 of module BillingFill: 3:9
+@!@!@ENDMSG 2775 @!@!@
+@!@!@STARTMSG 2775:0 @!@!@
+  line 48, col 27 to line 48, col 60 of module Billing: 3:6
+@!@!@ENDMSG 2775 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |line 48, col 55 to line 48, col 59 of module Billing: 6
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |line 48, col 34 to line 48, col 49 of module Billing: 3
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2775:0 @!@!@
+  ||line 64, col 41 to line 64, col 74 of module BillingFill: 3:9
+@!@!@ENDMSG 2775 @!@!@
+@!@!@STARTMSG 2775:0 @!@!@
+  line 49, col 8 to line 49, col 30 of module Billing: 3:6
+@!@!@ENDMSG 2775 @!@!@
+@!@!@STARTMSG 2775:0 @!@!@
+  line 50, col 8 to line 50, col 31 of module Billing: 3:54
+@!@!@ENDMSG 2775 @!@!@
+@!@!@STARTMSG 2775:0 @!@!@
+  line 51, col 30 to line 51, col 46 of module Billing: 3:6
+@!@!@ENDMSG 2775 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |line 51, col 37 to line 51, col 39 of module Billing: 3
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2775:0 @!@!@
+  ||line 63, col 28 to line 63, col 39 of module BillingFill: 3:9
+@!@!@ENDMSG 2775 @!@!@
+@!@!@STARTMSG 2775:0 @!@!@
+  line 22, col 17 to line 22, col 46 of module BillingFill: 3:6
+@!@!@ENDMSG 2775 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |line 22, col 24 to line 22, col 39 of module BillingFill: 3
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2775:0 @!@!@
+  ||line 64, col 41 to line 64, col 74 of module BillingFill: 3:9
+@!@!@ENDMSG 2775 @!@!@
+@!@!@STARTMSG 2775:0 @!@!@
+  line 23, col 16 to line 23, col 50 of module BillingFill: 3:6
+@!@!@ENDMSG 2775 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |line 23, col 23 to line 23, col 38 of module BillingFill: 3
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2775:0 @!@!@
+  ||line 64, col 41 to line 64, col 74 of module BillingFill: 3:9
+@!@!@ENDMSG 2775 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  line 24, col 8 to line 24, col 20 of module BillingFill: 3
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2775:0 @!@!@
+  |line 24, col 19 to line 24, col 20 of module BillingFill: 3:108
+@!@!@ENDMSG 2775 @!@!@
+@!@!@STARTMSG 2772:0 @!@!@
+<IssueInvoice_issue line 11, col 1 to line 11, col 21 of module Billing>: 25:47
+@!@!@ENDMSG 2772 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  line 12, col 10 to line 12, col 45 of module Billing: 288
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |line 12, col 10 to line 12, col 29 of module Billing: 242
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  line 13, col 8 to line 13, col 86 of module Billing: 46
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |line 13, col 31 to line 13, col 86 of module Billing: 129
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  ||line 13, col 31 to line 13, col 49 of module Billing: 129
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2775:0 @!@!@
+  ||line 13, col 56 to line 13, col 86 of module Billing: 129:128
+@!@!@ENDMSG 2775 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |||line 13, col 57 to line 13, col 85 of module Billing: 129
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  line 14, col 8 to line 14, col 69 of module Billing: 46
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |line 14, col 29 to line 14, col 69 of module Billing: 129
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  line 15, col 8 to line 15, col 78 of module Billing: 46
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  line 34, col 32 to line 34, col 50 of module BillingFill: 175
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |line 34, col 32 to line 34, col 39 of module BillingFill: 129
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  line 16, col 33 to line 16, col 33 of module Billing: 129
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  line 36, col 8 to line 36, col 67 of module BillingFill: 46
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |line 36, col 20 to line 36, col 67 of module BillingFill: 47
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  ||line 36, col 20 to line 36, col 27 of module BillingFill: 47
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2775:0 @!@!@
+  ||line 36, col 34 to line 36, col 67 of module BillingFill: 47:556
+@!@!@ENDMSG 2775 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |||line 36, col 35 to line 36, col 66 of module BillingFill: 47
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  line 37, col 8 to line 37, col 44 of module BillingFill: 46
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |line 37, col 17 to line 37, col 44 of module BillingFill: 47
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  line 38, col 8 to line 38, col 36 of module BillingFill: 46
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  line 17, col 34 to line 17, col 34 of module Billing: 47
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2772:0 @!@!@
+<IssueInvoice_takeRequest line 21, col 1 to line 21, col 27 of module Billing>: 18:40
+@!@!@ENDMSG 2772 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  line 22, col 10 to line 22, col 39 of module Billing: 245
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |line 22, col 10 to line 22, col 29 of module Billing: 237
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  line 22, col 46 to line 22, col 75 of module Billing: 267
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |line 22, col 46 to line 22, col 65 of module Billing: 237
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  line 23, col 8 to line 23, col 75 of module Billing: 38
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |line 23, col 29 to line 23, col 75 of module Billing: 113
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  line 24, col 8 to line 24, col 61 of module Billing: 38
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  line 26, col 12 to line 26, col 70 of module Billing: 80
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |line 26, col 12 to line 26, col 16 of module Billing: 40
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |line 26, col 25 to line 26, col 70 of module Billing: 40
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  ||line 26, col 26 to line 26, col 44 of module Billing: 80
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  ||line 26, col 54 to line 26, col 69 of module Billing: 40
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2775:0 @!@!@
+  |||line 64, col 41 to line 64, col 74 of module BillingFill: 40:120
+@!@!@ENDMSG 2775 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  line 27, col 12 to line 27, col 57 of module Billing: 40
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  line 28, col 12 to line 28, col 69 of module Billing: 40
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  line 29, col 12 to line 29, col 47 of module Billing: 40
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  line 29, col 8 to line 29, col 46 of module BillingFill: 40
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  line 30, col 8 to line 30, col 46 of module BillingFill: 40
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  line 30, col 44 to line 30, col 44 of module Billing: 40
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  line 25, col 17 to line 25, col 34 of module Billing: 113
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2772:0 @!@!@
+<Env_invoices_amount line 37, col 1 to line 37, col 19 of module Billing (38 5 42 100)>: 11:28
+@!@!@ENDMSG 2772 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  line 38, col 8 to line 38, col 54 of module Billing: 28
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |line 38, col 8 to line 38, col 29 of module Billing: 210
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |line 38, col 33 to line 38, col 54 of module Billing: 210
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  line 39, col 8 to line 39, col 44 of module Billing: 56
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |line 39, col 8 to line 39, col 18 of module Billing: 28
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |line 39, col 27 to line 39, col 44 of module Billing: 28
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  line 40, col 8 to line 40, col 66 of module Billing: 28
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |line 40, col 30 to line 40, col 66 of module Billing: 28
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  ||line 40, col 30 to line 40, col 47 of module Billing: 28
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2775:0 @!@!@
+  ||line 40, col 54 to line 40, col 66 of module Billing: 28:111
+@!@!@ENDMSG 2775 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |||line 40, col 55 to line 40, col 65 of module Billing: 28
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  line 41, col 8 to line 41, col 71 of module Billing: 28
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  line 42, col 8 to line 42, col 77 of module Billing: 28
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  line 42, col 82 to line 42, col 100 of module Billing: 28
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2772:0 @!@!@
+<EnvTake_invoices_invoice line 43, col 1 to line 43, col 24 of module Billing>: 30:30
+@!@!@ENDMSG 2772 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  line 43, col 60 to line 43, col 107 of module Billing: 30
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  line 44, col 8 to line 44, col 97 of module Billing: 30
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  line 44, col 102 to line 44, col 120 of module Billing: 30
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  line 43, col 38 to line 43, col 56 of module Billing: 102
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2772:0 @!@!@
+<IssueInvoice_Load line 45, col 1 to line 45, col 20 of module BillingFill>: 22:40
+@!@!@ENDMSG 2772 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  line 46, col 8 to line 46, col 43 of module BillingFill: 264
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |line 46, col 8 to line 46, col 27 of module BillingFill: 224
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  line 46, col 48 to line 46, col 66 of module BillingFill: 162
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |line 46, col 48 to line 46, col 55 of module BillingFill: 122
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  line 47, col 8 to line 47, col 47 of module BillingFill: 40
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  line 48, col 8 to line 48, col 47 of module BillingFill: 40
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  line 49, col 8 to line 49, col 38 of module BillingFill: 40
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  line 49, col 43 to line 49, col 59 of module BillingFill: 40
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2772:0 @!@!@
+<IssueInvoice_Store line 53, col 1 to line 53, col 21 of module BillingFill>: 28:42
+@!@!@ENDMSG 2772 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  line 54, col 8 to line 54, col 27 of module BillingFill: 262
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |line 54, col 8 to line 54, col 15 of module BillingFill: 220
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  line 55, col 8 to line 55, col 31 of module BillingFill: 42
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  line 56, col 8 to line 56, col 46 of module BillingFill: 42
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  line 57, col 8 to line 57, col 37 of module BillingFill: 42
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  line 57, col 42 to line 57, col 58 of module BillingFill: 42
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2774:0 @!@!@
+<InvoiceNumbersUnique line 73, col 1 to line 73, col 20 of module BillingFill>
+@!@!@ENDMSG 2774 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  line 73, col 25 to line 73, col 67 of module BillingFill: 135
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |line 73, col 48 to line 73, col 67 of module BillingFill: 88
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  ||line 73, col 48 to line 73, col 58 of module BillingFill: 88
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  ||line 73, col 63 to line 73, col 67 of module BillingFill: 84
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |line 73, col 37 to line 73, col 44 of module BillingFill: 135
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2774:0 @!@!@
+<InvoicesHaveANumber line 68, col 1 to line 68, col 19 of module BillingFill>
+@!@!@ENDMSG 2774 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  line 68, col 24 to line 68, col 52 of module BillingFill: 134
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |line 68, col 44 to line 68, col 52 of module BillingFill: 82
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |line 68, col 33 to line 68, col 40 of module BillingFill: 134
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2774:0 @!@!@
+<Action line 64, col 26 to line 64, col 65 of module Billing>
+@!@!@ENDMSG 2774 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  line 64, col 26 to line 64, col 65 of module Billing: 198
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |line 64, col 27 to line 64, col 59 of module Billing: 198
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  ||line 64, col 27 to line 64, col 35 of module Billing: 198
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |||line 59, col 14 to line 59, col 86 of module BillingFill: 198
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  ||||line 59, col 42 to line 59, col 86 of module BillingFill: 359
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |||||line 59, col 42 to line 59, col 61 of module BillingFill: 359
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  ||||||line 46, col 5 to line 49, col 59 of module BillingFill: 359
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |||||||line 46, col 8 to line 46, col 66 of module BillingFill: 359
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  ||||||||line 46, col 8 to line 46, col 43 of module BillingFill: 359
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  ||||||||line 46, col 48 to line 46, col 66 of module BillingFill: 192
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |||||||line 47, col 8 to line 47, col 47 of module BillingFill: 60
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |||||||line 48, col 8 to line 48, col 47 of module BillingFill: 48
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |||||||line 49, col 8 to line 49, col 59 of module BillingFill: 36
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  ||||||||line 49, col 8 to line 49, col 38 of module BillingFill: 72
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  ||||||||line 49, col 43 to line 49, col 59 of module BillingFill: 72
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  ||||||line 59, col 60 to line 59, col 60 of module BillingFill: 359
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |||||line 59, col 66 to line 59, col 86 of module BillingFill: 323
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  ||||||line 54, col 5 to line 57, col 58 of module BillingFill: 323
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |||||||line 54, col 8 to line 54, col 27 of module BillingFill: 323
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |||||||line 55, col 8 to line 55, col 31 of module BillingFill: 70
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |||||||line 56, col 8 to line 56, col 46 of module BillingFill: 48
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |||||||line 57, col 8 to line 57, col 58 of module BillingFill: 38
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  ||||||||line 57, col 8 to line 57, col 37 of module BillingFill: 76
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  ||||||||line 57, col 42 to line 57, col 58 of module BillingFill: 76
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  ||||||line 59, col 85 to line 59, col 85 of module BillingFill: 323
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  ||||line 59, col 23 to line 59, col 38 of module BillingFill: 198
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2775:0 @!@!@
+  |||||line 64, col 41 to line 64, col 74 of module BillingFill: 198:557
+@!@!@ENDMSG 2775 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  ||line 64, col 40 to line 64, col 59 of module Billing: 148
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |line 27, col 14 to line 27, col 30 of module BillingState: 0
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |line 27, col 33 to line 27, col 48 of module BillingState: 0
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |line 27, col 51 to line 27, col 68 of module BillingState: 0
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |line 27, col 71 to line 27, col 89 of module BillingState: 0
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |line 27, col 92 to line 27, col 110 of module BillingState: 0
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |line 19, col 16 to line 19, col 22 of module BillingFill: 0
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |line 19, col 25 to line 19, col 30 of module BillingFill: 0
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |line 19, col 33 to line 19, col 37 of module BillingFill: 0
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |line 19, col 40 to line 19, col 47 of module BillingFill: 0
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2202:0 @!@!@
+End of statistics.
+@!@!@ENDMSG 2202 @!@!@
+@!@!@STARTMSG 2200:0 @!@!@
+Progress(11) at 2026-12-05 05:31:18: 200 states generated (37,151 s/min), 135 distinct states found (25,077 ds/min), 31 states left on queue.
+@!@!@ENDMSG 2200 @!@!@
+@!@!@STARTMSG 2199:0 @!@!@
+200 states generated, 135 distinct states found, 31 states left on queue.
+@!@!@ENDMSG 2199 @!@!@
+@!@!@STARTMSG 2194:0 @!@!@
+The depth of the complete state graph search is 11.
+@!@!@ENDMSG 2194 @!@!@
+@!@!@STARTMSG 2186:0 @!@!@
+Finished in 324ms at (2026-12-05 05:31:18)
+@!@!@ENDMSG 2186 @!@!@

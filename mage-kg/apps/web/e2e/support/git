@@ -1,0 +1,49 @@
+#!/bin/sh
+# The `git` the e2e engine runs: the real git, except that listing files (`ls-files`) in a folder
+# whose name contains `held-` waits until the gate file `$MAGE_E2E_GATE_DIR/<folder>.gate` is gone.
+# A spec holds a scan open at its `List files` step this way (`hold.ts`), so the scan can be
+# stopped from the row menu however fast the machine is. Every other git command is the real git, unchanged.
+
+here=$(cd "$(dirname "$0")" && pwd -P)
+real=
+old_ifs=$IFS
+IFS=:
+for dir in $PATH; do
+  [ -n "$dir" ] || continue
+  if [ "$(cd "$dir" 2>/dev/null && pwd -P)" != "$here" ] && [ -x "$dir/git" ]; then
+    real="$dir/git"
+    break
+  fi
+done
+IFS=$old_ifs
+if [ -z "$real" ]; then
+  echo "e2e git shim: no real git on PATH" >&2
+  exit 127
+fi
+
+# The engine runs `git -c core.fsmonitor=false -C <folder> ls-files …`: `-C <folder>` and
+# `ls-files` are found anywhere in the arguments, not at fixed places.
+folder=
+lists=
+previous=
+for argument in "$@"; do
+  if [ "$previous" = "-C" ] && [ -z "$folder" ]; then
+    folder=$(basename "$argument")
+  fi
+  if [ "$argument" = "ls-files" ]; then
+    lists=1
+  fi
+  previous=$argument
+done
+
+if [ -n "$lists" ]; then
+  case "$folder" in
+    *held-*)
+      while [ -e "${MAGE_E2E_GATE_DIR:?}/$folder.gate" ]; do
+        sleep 0.1
+      done
+      ;;
+  esac
+fi
+
+exec "$real" "$@"

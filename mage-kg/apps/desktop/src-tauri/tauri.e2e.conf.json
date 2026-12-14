@@ -1,0 +1,14 @@
+{
+  "identifier": "dev.mage.desktop.e2e",
+  "mainBinaryName": "mage-desktop-e2e",
+  "build": {
+    "frontendDist": "../../web/dist-e2e",
+    "beforeBuildCommand": "VITE_E2E=1 pnpm -C ../web build --outDir dist-e2e"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "security": {
+      "capabilities": ["main", "e2e"]
+    }
+  }
+}

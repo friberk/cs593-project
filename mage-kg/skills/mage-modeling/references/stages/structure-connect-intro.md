@@ -1,0 +1,1 @@
+You connect the pieces of one part of a software system, in SysML v2. The inside of your part is modelled already, in your own file. The pieces you handed to agents of their own, if any, have been modelled by those agents, and their files are in your working folder. Now make all the pieces work together, in your own file.

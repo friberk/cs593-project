@@ -1,0 +1,144 @@
+[tools]
+uv = "0.12"
+node = "24"
+"npm:pnpm" = "11"
+lefthook = "2"
+java = "temurin-21"
+rust = { version = "1.99", components = "rustfmt,clippy" }
+
+[tasks.lint]
+description = "ruff, biome, import-linter, the generated-client staleness check, rustfmt and clippy (no changes written)"
+run = [
+  "uv run ruff check",
+  "uv run ruff format --check",
+  "pnpm biome check .",
+  "uv run lint-imports",
+  "uv run python scripts/web/gen_client.py --check",
+  "cargo fmt --all --check",
+  "cargo clippy --all-targets -- -D warnings",
+]
+
+[tasks."gen:client"]
+description = "Regenerate apps/web/openapi.json and the Orval API client from the engine's OpenAPI document"
+run = "uv run python scripts/web/gen_client.py"
+
+[tasks.fmt]
+description = "Apply ruff, biome and rustfmt formatting and safe fixes"
+run = [
+  "uv run ruff format",
+  "uv run ruff check --fix",
+  "pnpm biome check --write .",
+  "cargo fmt --all",
+]
+
+[tasks.typecheck]
+description = "basedpyright, the web TypeScript typecheck and cargo check"
+run = [
+  "uv run basedpyright",
+  "pnpm -C apps/web typecheck",
+  "pnpm -C apps/desktop typecheck",
+  "cargo check --all-targets",
+]
+
+[tasks."test:unit"]
+description = "Fast, pure tests: pytest -m unit, the web Vitest run, the desktop e2e helper tests and cargo test"
+run = [
+  "uv run pytest -m unit",
+  "pnpm -C apps/web test --run",
+  "pnpm -C apps/desktop test",
+  "cargo test",
+]
+
+[tasks.test]
+description = "All unit and component tests"
+depends = ["test:unit"]
+
+[tasks."test:int"]
+description = "Integration tests against real adapters in temp folders"
+run = "uv run pytest -m integration"
+
+[tasks.e2e]
+description = "Playwright in Chromium, Firefox and WebKit against the real engine serving the run's own build, under the e2e guard"
+shell = "bash -euo pipefail -c"
+run = """
+export MAGE_E2E_DATA_DIR="$(mktemp -d "${TMPDIR:-/tmp}/mage-e2e.XXXXXX")"
+export MAGE_E2E_FIXTURES_DIR="$(mktemp -d "${TMPDIR:-/tmp}/mage-e2e-fixtures.XXXXXX")"
+export MAGE_E2E_WEB_DIST="$MAGE_E2E_DATA_DIR/web"
+trap 'rm -rf "$MAGE_E2E_DATA_DIR" "$MAGE_E2E_FIXTURES_DIR"' EXIT
+# The guard holds the one-run lock, watches memory and kills the whole tree on a breach (exit 3).
+scripts/dev/e2e_guard.py -- bash -euo pipefail -c '
+pnpm -C apps/web build --outDir "$MAGE_E2E_WEB_DIST" --emptyOutDir
+pnpm -C apps/web exec playwright install chromium firefox webkit
+pnpm -C apps/web exec playwright test --config e2e/playwright.config.ts
+'
+"""
+
+[tasks.dev]
+description = "The dev engine (hot reload) and the Tauri dev window; Ctrl-C stops both"
+run = "scripts/dev/run.sh desktop"
+
+[tasks."dev:web"]
+description = "The dev engine (hot reload) and Vite on http://localhost:5173 (MAGE_WEB_PORT); Ctrl-C stops both"
+run = "scripts/dev/run.sh web"
+
+[tasks."e2e:desktop"]
+description = "Desktop smoke tests: build the e2e shell, then drive it through WebdriverIO under the e2e guard"
+shell = "bash -c"
+run = """
+set -euo pipefail
+# The suite starts and stops its own engine on the e2e profile's data folder, so one that is
+# already running (status exits 0) would be attached to, not started, and never stopped.
+status=0
+uv run mage status --profile e2e > /dev/null || status=$?
+if [ "$status" -eq 0 ]; then
+  echo "An e2e engine is already running: stop the running e2e engine first." >&2
+  exit 1
+elif [ "$status" -ne 1 ]; then
+  echo "mage status --profile e2e failed (exit $status)" >&2
+  exit "$status"
+fi
+MAGE_PROFILE=e2e pnpm -C apps/desktop tauri build --debug --no-bundle --features e2e --config src-tauri/tauri.e2e.conf.json
+# Only the WebdriverIO phase runs under the guard: a debug link may pass 4 GiB legitimately.
+scripts/dev/e2e_guard.py -- pnpm -C apps/desktop exec wdio run e2e/wdio.conf.ts
+"""
+
+[tasks."lint:backend"]
+description = "The backend lint gate: ruff check, ruff format --check and import-linter (no changes written)"
+run = [
+  "uv run ruff check",
+  "uv run ruff format --check",
+  "uv run lint-imports",
+]
+
+[tasks."typecheck:backend"]
+description = "The backend typecheck gate: basedpyright"
+run = ["uv run basedpyright"]
+
+[tasks."test:backend"]
+description = "The backend unit tests: pytest -m unit"
+run = ["uv run pytest -m unit"]
+
+[tasks."test:backend:int"]
+description = "The backend integration tests: pytest -m integration"
+run = ["uv run pytest -m integration"]
+
+[tasks."tools:opensysml"]
+description = "Make the pinned OpenSysML sysml-grpc binary available: the client's own download, checked against the SHA-256 pinned in its wheel"
+run = "uv run python -c \"from opensysml.binary import ensure_binary; print(ensure_binary())\""
+
+[tasks."check:backend"]
+description = "The backend gate (ADR 0032): lint, typecheck, unit and integration tests"
+depends = [
+  "lint:backend",
+  "typecheck:backend",
+  "test:backend",
+  "test:backend:int",
+]
+
+[tasks."skills:sync"]
+description = "Sync stage texts -> canonical skills/ -> packaged mage_infra/skills_data/"
+run = "uv run python scripts/sync_skills.py"
+
+[tasks."skills:check"]
+description = "Verify byte-for-byte parity across stage texts, canonical skills/, and packaged mage_infra/skills_data/"
+run = "uv run python scripts/sync_skills.py --check"

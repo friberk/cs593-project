@@ -1,0 +1,72 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Node
+node_modules/
+dist/
+# The desktop e2e build's frontend (apps/desktop/src-tauri/tauri.e2e.conf.json), kept out of dist/.
+dist-e2e/
+*.tsbuildinfo
+
+# Rust / Tauri
+target/
+apps/desktop/src-tauri/gen/
+
+# Playwright
+playwright-report/
+test-results/
+blob-report/
+
+# WebdriverIO (the desktop smoke tests): the captured backend logs
+apps/desktop/logs/
+
+# Environment
+.env
+.env.*
+.envrc
+
+# Agent worktrees and dispatch state
+.worktrees/
+.claude/worktrees/
+.claude/state/dispatch/*.json
+.claude/state/*.log
+.claude/settings.local.json
+
+# beads: Dolt data and runtime files stay local (config is tracked)
+.beads/embeddeddolt/
+.beads/dolt/
+
+# Superpowers & skills-audit research archive
+.superpowers/
+docs/research/2026-12-06-skills-audit-brain/
+
+# Spike throwaway code (Phase 4 rule: spikes commit only their findings)
+.spike/
+
+# OS / editors
+.DS_Store
+.idea/
+*.swp
+
+# Beads / Dolt files (added by bd init)
+.dolt/
+*.db
+.beads-credential-key
+.beads/proxieddb/
+*.gate.lock*
+
+# pnpm store, if a tool puts it in the project
+.pnpm-store/
+
+# Impeccable: review captures, mocks and build state stay local (surfaces, design.json and config are tracked)
+apps/web/.impeccable/review/
+apps/web/.impeccable/mocks/
+apps/web/.impeccable/build/
+apps/web/.impeccable/config.local.json
